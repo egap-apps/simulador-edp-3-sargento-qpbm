@@ -228,7 +228,10 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 .subject-individual-list{display:grid;gap:10px;margin-top:12px}.subject-individual{border:1px solid #e5e7eb;border-left:4px solid #2563eb;border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.subject-individual:nth-child(2){border-left-color:#9333ea}.subject-individual:nth-child(3){border-left-color:#ea580c}.subject-individual b,.subject-individual small{display:block}.subject-individual small{color:var(--muted);margin-top:4px}.subject-individual .complete-actions{flex-wrap:wrap}.sim-clock{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}.sim-clock button{font-size:.8rem;padding:7px 12px;min-height:38px}.sim-next,.sim-resume{background:#15803d;color:white;box-shadow:0 5px 12px #15803d22}.sim-next:hover,.sim-resume:hover{background:#166534}.sim-pause-btn{background:#9a4b0b;color:white}.sim-paused-panel{text-align:center;padding:22px 8px}.sim-paused-panel h2{margin:0 0 8px}.sim-paused-panel .controls{justify-content:center}.simtop>div:first-child{min-width:0;overflow-wrap:anywhere}.sim-paused-panel p{color:var(--muted)}.saved-extra-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.saved-extra-list button{white-space:normal;text-align:left}.subject-individual [hidden],#simModeResume[hidden],#extraSavedPanel[hidden]{display:none!important}
 @media(max-width:480px){.subject-individual{align-items:stretch;flex-direction:column}.subject-individual .complete-actions{width:100%}.subject-individual .complete-actions button{flex:1;min-width:0}.sim-clock .timer{font-size:.92rem}.sim-clock{gap:4px}.simtop{align-items:flex-start}}
 </style>
-</head>
+<style>
+/* V3.14 — conta e sincronização */
+.edp-cloud{margin:12px 0;padding:15px;border:1px solid #d5dce5;border-radius:16px;background:#fff;color:#182b41;box-shadow:0 4px 14px #17283b13}.edp-cloud h2{font-size:1.05rem;color:#18364e;margin:0 0 6px}.edp-cloud p{margin:5px 0;font-size:.88rem;color:#425569;overflow-wrap:anywhere}.edp-cloud .cloud-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.edp-cloud button{width:auto;min-height:40px;flex:1 1 135px}.edp-cloud button[hidden],.edp-cloud [hidden]{display:none!important}.edp-cloud button:disabled{opacity:.55;cursor:not-allowed}.edp-cloud-conflict{margin-top:12px;border:1px solid #e2ad56;border-radius:10px;background:#fff4df;padding:10px;color:#70430d}.edp-cloud-mini{display:block;font-size:.78rem;color:inherit;overflow-wrap:anywhere;margin-top:5px}.edp-cloud-transfer{margin:8px 0;font-size:.8rem}.edp-version{margin-top:6px;color:#d5dde6;font-size:.7rem;text-align:center}.edp-cloud-note{font-size:.78rem!important}.edp-cloud button.secondary{color:#173451;background:#edf2f7;border:1px solid #bac9d8}
+</style></head>
 <body class="splash-lock">
 <div id="appSplash" class="app-splash" role="status" aria-label="Abrindo Preparatório EDP">
   <div class="splash-inner">
@@ -295,6 +298,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
       <a href="downloads/material-revisao-edp-3-sargento-qpbm.pdf" download onclick="toggleMainMenu(false)"><span>⬇️</span><div><b>Baixar PDF completo</b><small>Salve no aparelho para consultar ou imprimir</small></div></a>
       <div class="drawer-divider"></div>
       <div class="drawer-section-label">Consulta e progresso</div>
+      <button type="button" onclick="toggleMainMenu(false);edpCloud.open()"><span>☁️</span><div><b>Minha conta e sincronização</b><small>Continue em outro aparelho</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);show('proofsPage')"><span>📄</span><div><b>Provas Originais</b><small>EAP 2023, 2024, 2025 e 2026 + busca</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);showStats()"><span>📊</span><div><b>Desempenho detalhado</b><small>Estatísticas e histórico de simulados</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);exportProgress()"><span>⬆️</span><div><b>Exportar progresso</b><small>Crie um backup deste aparelho</small></div></button>
@@ -313,6 +317,15 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
     <span class="cycle-note">Atualização anual</span>
   </div>
 
+  <section class="edp-cloud" id="edpCloudPanel" aria-label="Minha conta e sincronização">
+    <h2>☁ Minha conta e sincronização</h2>
+    <p><b id="edpCloudIdentity">Modo local — sem conta</b></p>
+    <p id="edpCloudStatus" role="status" aria-live="polite">Modo local · verificando configuração</p>
+    <div class="cloud-actions"><button class="primary" type="button" id="edpCloudLogin" onclick="edpCloud.login()" disabled>Entrar com Google</button><button class="secondary" type="button" id="edpCloudRetry" onclick="edpCloud.sync()" hidden>Reconectar</button><button class="secondary" type="button" id="edpCloudNow" onclick="edpCloud.sync()" hidden>Sincronizar agora</button><button class="secondary" type="button" id="edpCloudLogout" onclick="edpCloud.logout()" hidden>Sair da conta</button></div>
+    <p class="edp-cloud-note">Antes de trocar de aparelho, pause ou volte ao início e confira o status “Sincronizado na nuvem”. No novo aparelho, entre com a mesma conta Google. O modo local continua disponível.</p>
+    <div class="edp-cloud-conflict" id="edpCloudConflict" hidden><b>Há duas versões do progresso</b><p>Escolha qual deseja utilizar. Não haverá mesclagem automática. As duas cópias serão preservadas neste aparelho antes da escolha.</p><div class="cloud-actions"><button class="secondary" type="button" onclick="edpCloud.resolve('cloud')">Usar a nuvem</button><button class="secondary" type="button" onclick="edpCloud.resolve('local')">Usar este aparelho</button></div></div>
+    <div class="cloud-actions" id="edpCloudBackups" hidden><button class="secondary" type="button" onclick="edpCloud.downloadBackup('local')">Baixar cópia do aparelho</button><button class="secondary" type="button" onclick="edpCloud.downloadBackup('remote')">Baixar cópia da nuvem</button></div>
+  </section>
   <div class="home-sim-stack">
     <div class="panel primary-sim-card">
       <div class="eyebrow-home">Ação principal</div>
@@ -418,7 +431,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 
 <section id="simulation" class="hidden">
   <div class="panel">
-    <div class="simtop"><div><b id="simTitle">Simulado</b><div class="sim-mode-badge" id="simModeBadge">40 questões</div><div class="muted" id="simCount"></div></div><div class="sim-clock"><div class="timer" id="timer">00:00:00</div><button class="secondary sim-pause-btn" id="simPauseBtn" type="button" onclick="toggleSimPause()" aria-pressed="false">Ⅱ Pausar</button></div></div>
+    <div class="simtop"><div><b id="simTitle">Simulado</b><div class="sim-mode-badge" id="simModeBadge">40 questões</div><div class="muted" id="simCount"></div><small class="edp-cloud-mini" id="edpCloudMini">Salvo neste aparelho</small></div><div class="sim-clock"><div class="timer" id="timer">00:00:00</div><button class="secondary sim-pause-btn" id="simPauseBtn" type="button" onclick="toggleSimPause()" aria-pressed="false">Ⅱ Pausar</button></div></div>
     <div class="progress"><i id="simProgress"></i></div>
     <div id="simQuestionBody">
     <div class="qhead"><div class="chips" id="simChips"></div><button class="secondary" onclick="confirmExitSimulation()">Sair</button></div>
@@ -456,9 +469,13 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 <footer class="site-footer">
   <blockquote>“Mais poder tem o sábio do que o forte, e o homem de conhecimento, mais do que o robusto.”</blockquote>
   <div class="footer-signature"><span>Provérbios 24:5</span><i>•</i><span>Elias Galliano</span></div>
+  <div class="edp-version">V3.14 · 08/12/2026 · Preparatório EDP</div>
 </footer>
 </main>
 </div>
+<script src="firebase-config.js"></script>
+<script src="cloud-core.js"></script>
+<script src="cloud-sync.js"></script>
 <script>
 
 const EDP_BACK_GUARD='edp-back-guard-v1';
@@ -472,12 +489,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 
 const META_KEY='edp_3_sargento_meta_v1';
 let meta=loadMeta();
-function loadMeta(){try{return JSON.parse(localStorage.getItem(META_KEY))||{simulations:[]}}catch(e){return {simulations:[]}}}
-function saveMeta(){localStorage.setItem(META_KEY,JSON.stringify(meta))}
+function loadMeta(){try{return JSON.parse(edpStorage.getItem(META_KEY))||{simulations:[]}}catch(e){return {simulations:[]}}}
+function saveMeta(){edpStorage.setItem(META_KEY,JSON.stringify(meta))}
 function homeAnchor(id){clearInterval(timerInt);show('home');setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}),40)}
 function normalizeSearch(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchOriginalProofs(){const input=document.getElementById('proofSearch');const out=document.getElementById('proofResults');const yf=document.getElementById('proofYear');if(!input||!out||!yf)return;const term=normalizeSearch(input.value.trim());const year=yf.value;if(term.length<2){out.innerHTML='<div class="empty small-empty">Digite ao menos 2 caracteres para pesquisar nas provas.</div>';return;}const hits=QUESTIONS.filter(q=>(year==='all'||String(q.year)===year)&&normalizeSearch([q.stem,...Object.values(q.options||{}),q.cue||'',q.subject].join(' ')).includes(term)).slice(0,40);out.innerHTML=hits.length?hits.map(q=>`<div class="proof-result"><div class="proof-result-head">${chip('EAP '+q.year)}${chip('Questão '+q.number)}${chip(q.subject)}</div><p>${escapeHtml(q.stem)}</p><a href="provas/EAP-${q.year}.pdf" target="_blank" rel="noopener">Abrir prova original ↗</a></div>`).join(''):'<div class="empty small-empty">Nenhum resultado encontrado.</div>';}
-function importProgressFile(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data.progress!=='object'||Array.isArray(data.progress))throw new Error('Formato inválido');if(!confirm('Importar este backup e substituir o progresso atual neste aparelho?'))return;if(activeScreenId()==='simulation'){simFinished=true;goHome()}progress=data.progress||{};meta=data.meta&&typeof data.meta==='object'?data.meta:{simulations:[]};localStorage.setItem(KEY,JSON.stringify(progress));if(data.fullSimDraft)localStorage.setItem(FULL_SIM_DRAFT_KEY,JSON.stringify(data.fullSimDraft));else localStorage.removeItem(FULL_SIM_DRAFT_KEY);if(data.groupedSimDraft)localStorage.setItem(GROUPED_SIM_DRAFT_KEY,JSON.stringify(data.groupedSimDraft));else localStorage.removeItem(GROUPED_SIM_DRAFT_KEY);for(const mode of EXTRA_MODES){const draft=data.extraSimDrafts?.[mode];if(draft)localStorage.setItem(draftKey(mode),JSON.stringify(draft));else localStorage.removeItem(draftKey(mode))}saveMeta();updateHome();alert('Progresso importado com sucesso.');}catch(e){alert('Não foi possível importar o arquivo. Verifique se ele é um backup válido do Preparatório EDP.');}finally{ev.target.value=''}};reader.readAsText(file)}
+function importProgressFile(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data.progress!=='object'||Array.isArray(data.progress))throw new Error('Formato inválido');if(!confirm(edpCloud.isAccount()?'Importar este backup e substituir o progresso da conta atual? A alteração será sincronizada com a nuvem. Exporte uma cópia antes.':'Importar este backup e substituir o progresso atual neste aparelho?'))return;if(activeScreenId()==='simulation'){simFinished=true;goHome()}progress=data.progress||{};meta=data.meta&&typeof data.meta==='object'?data.meta:{simulations:[]};edpStorage.setItem(KEY,JSON.stringify(progress));if(data.fullSimDraft)edpStorage.setItem(FULL_SIM_DRAFT_KEY,JSON.stringify(data.fullSimDraft));else edpStorage.removeItem(FULL_SIM_DRAFT_KEY);if(data.groupedSimDraft)edpStorage.setItem(GROUPED_SIM_DRAFT_KEY,JSON.stringify(data.groupedSimDraft));else edpStorage.removeItem(GROUPED_SIM_DRAFT_KEY);for(const mode of EXTRA_MODES){const draft=data.extraSimDrafts?.[mode];if(draft)edpStorage.setItem(draftKey(mode),JSON.stringify(draft));else edpStorage.removeItem(draftKey(mode))}saveMeta();updateHome();alert('Progresso importado com sucesso.');}catch(e){alert('Não foi possível importar o arquivo. Verifique se ele é um backup válido do Preparatório EDP.');}finally{ev.target.value=''}};reader.readAsText(file)}
 let deferredInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installBtn');if(b)b.hidden=false});document.addEventListener('click',async e=>{if(e.target?.id==='installBtn'&&deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;e.target.hidden=true}});window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.hidden=true});if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 window.addEventListener('DOMContentLoaded',()=>{document.getElementById('proofSearch')?.addEventListener('input',searchOriginalProofs);document.getElementById('proofYear')?.addEventListener('change',searchOriginalProofs)});
 
@@ -500,8 +517,8 @@ function draftKey(mode='complete'){return mode==='grouped'?GROUPED_SIM_DRAFT_KEY
 function expectedPool(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return VALID.filter(q=>q.subject===SUBJECTS[si]);if(/^year-20(23|24|25|26)$/.test(mode))return VALID.filter(q=>q.year===Number(mode.slice(5)));return VALID}
 function fullTitle(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return `${SUBJECTS[si]} — ${expectedPool(mode).length} questões`;if(mode==='random40')return 'Simulado — 40 questões';if(mode.startsWith('year-'))return `Simulado EAP ${mode.slice(5)} — ${expectedPool(mode).length} questões válidas`;return mode==='grouped'?`Simulado completo por matérias — ${VALID.length} questões`:`Simulado completo — ${VALID.length} questões`}
 function startSubjectSimulation(i){const mode=SUBJECT_MODES[i];if(!mode)return;requestSimMode(expectedPool(mode).sort((a,b)=>a.year-b.year||a.number-b.number),mode,fullTitle(mode))}
-function loadProgress(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
-function saveProgress(){localStorage.setItem(KEY,JSON.stringify(progress));updateHome()}
+function loadProgress(){try{return JSON.parse(edpStorage.getItem(KEY))||{}}catch(e){return {}}}
+function saveProgress(){edpStorage.setItem(KEY,JSON.stringify(progress));updateHome()}
 function st(id){if(!progress[id])progress[id]={attempts:0,correct:0,wrong:0,streak:0,hard:false};return progress[id]}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function show(id){if(id!=='simulation'&&activeScreenId()==='simulation'){if(!simFinished)saveFullSimDraft();clearInterval(timerInt);}['home','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('internal-mode',id!=='home');const menu=document.getElementById('menuOverlay');if(menu){menu.classList.remove('open');document.body.classList.remove('menu-open')}if(id!=='home')ensureBackGuard();window.scrollTo({top:0,behavior:'smooth'})}
@@ -541,9 +558,9 @@ function syncPauseUI(){const b=document.getElementById('simPauseBtn');b.textCont
 function toggleSimPause(){if(simFinished||activeScreenId()!=='simulation')return;if(simPaused){timerStart=Date.now();simPaused=false}else{simElapsedBase=getElapsedMs();simPaused=true}syncPauseUI();updateTimer();saveFullSimDraft()}
 function startClock(){clearInterval(timerInt);timerStart=Date.now();simLastSaved=Date.now();timerInt=setInterval(()=>{updateTimer();if(!simPaused&&Date.now()-simLastSaved>=5000)saveFullSimDraft(false)},1000);syncPauseUI()}
 function formatElapsed(total){let h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
-function loadFullSimDraft(mode='complete'){if(!isSavedSim(mode))return null;try{const d=JSON.parse(localStorage.getItem(draftKey(mode)));if(!d||!Array.isArray(d.poolIds)||!d.poolIds.length)return null;return d}catch(e){return null}}
-function saveFullSimDraft(refresh=true){if(!isSavedSim()||!simPool.length||simFinished)return;const draft={version:3,feedbackMode:simFeedbackMode,savedAt:new Date().toISOString(),poolIds:simPool.map(q=>q.id),index:simIndex,answers:simAnswers,elapsed:getElapsedSeconds(),elapsedMs:getElapsedMs(),paused:simPaused};localStorage.setItem(draftKey(simMode),JSON.stringify(draft));simLastSaved=Date.now();if(refresh)updateHome()}
-function clearFullSimDraft(mode='complete'){localStorage.removeItem(draftKey(mode));updateHome()}
+function loadFullSimDraft(mode='complete'){if(!isSavedSim(mode))return null;try{const d=JSON.parse(edpStorage.getItem(draftKey(mode)));if(!d||!Array.isArray(d.poolIds)||!d.poolIds.length)return null;return d}catch(e){return null}}
+function saveFullSimDraft(refresh=true){if(!isSavedSim()||!simPool.length||simFinished)return;const draft={version:3,feedbackMode:simFeedbackMode,savedAt:new Date().toISOString(),poolIds:simPool.map(q=>q.id),index:simIndex,answers:simAnswers,elapsed:getElapsedSeconds(),elapsedMs:getElapsedMs(),paused:simPaused};edpStorage.setItem(draftKey(simMode),JSON.stringify(draft));simLastSaved=Date.now();if(refresh)updateHome()}
+function clearFullSimDraft(mode='complete'){edpStorage.removeItem(draftKey(mode));updateHome()}
 function requestSimMode(pool,mode,title){
   if(!pool.length)return alert('Nenhuma questão disponível para este simulado.');
   pendingSim={pool,mode,title};document.getElementById('simModeDescription').textContent=title;
@@ -652,7 +669,7 @@ async function shareApp(){
   }
 }
 function exportProgress(){if(activeScreenId()==='simulation'&&!simFinished)saveFullSimDraft(false);let blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),progress,meta,fullSimDraft:loadFullSimDraft(),groupedSimDraft:loadFullSimDraft('grouped'),extraSimDrafts:Object.fromEntries(EXTRA_MODES.map(mode=>[mode,loadFullSimDraft(mode)]))},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso_edp_3_sargento_qpbm.json';a.click();URL.revokeObjectURL(a.href)}
-function resetProgress(){if(confirm('Zerar todo o histórico de acertos, erros, simulados, andamento salvo e marcações deste aparelho?')){if(activeScreenId()==='simulation'){simFinished=true;goHome()}progress={};meta={simulations:[]};localStorage.setItem(KEY,JSON.stringify(progress));localStorage.removeItem(FULL_SIM_DRAFT_KEY);localStorage.removeItem(GROUPED_SIM_DRAFT_KEY);for(const mode of EXTRA_MODES)localStorage.removeItem(draftKey(mode));saveMeta();updateHome()}}
+function resetProgress(){if(confirm(edpCloud.isAccount()?'Zerar todo o histórico, andamento e marcações da conta? A alteração será sincronizada com a nuvem. Exporte uma cópia antes.':'Zerar todo o histórico de acertos, erros, simulados, andamento salvo e marcações deste aparelho?')){if(activeScreenId()==='simulation'){simFinished=true;goHome()}progress={};meta={simulations:[]};edpStorage.setItem(KEY,JSON.stringify(progress));edpStorage.removeItem(FULL_SIM_DRAFT_KEY);edpStorage.removeItem(GROUPED_SIM_DRAFT_KEY);for(const mode of EXTRA_MODES)edpStorage.removeItem(draftKey(mode));saveMeta();updateHome()}}
 function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
 window.addEventListener('popstate',()=>{if(document.getElementById('simModeDialog').open){closeSimMode();if(activeScreenId()!=='home')ensureBackGuard();return}const menu=document.getElementById('menuOverlay');const about=document.getElementById('aboutOverlay');const active=activeScreenId();if(menu?.classList.contains('open')){menu.classList.remove('open');document.body.classList.remove('menu-open');if(active!=='home')ensureBackGuard();return}if(about?.classList.contains('open')){closeAbout();if(active!=='home')ensureBackGuard();return}if(active==='simulation'){const msg=isSavedSim()?'Sair do simulado? Seu andamento ficará salvo para continuar depois.':'Sair do simulado atual? As respostas desta tentativa não serão contabilizadas.';if(!confirm(msg)){ensureBackGuard();return}clearInterval(timerInt);show('home');updateHome();return}if(active!=='home'){clearInterval(timerInt);show('home');updateHome();return}});
 window.addEventListener('pagehide',()=>{if(activeScreenId()==='simulation'&&!simFinished)saveFullSimDraft(false)});
@@ -678,6 +695,7 @@ document.addEventListener('keydown',e=>{if(document.getElementById('simModeDialo
 
 document.getElementById('simModeDialog').addEventListener('close',()=>{if(!document.getElementById('simModeDialog').open)pendingSim=null});
 updateHome();
+edpCloud.start();
 try{if(new URLSearchParams(location.search).get('view')==='pdf')openReviewPdf()}catch(e){}
 </script>
 </body>
