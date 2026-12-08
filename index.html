@@ -224,6 +224,9 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 .sim-block{border:1px solid #f1d3b8;border-radius:12px;padding:10px 12px;background:#fff8f1;margin:10px 0;color:#713d12;font-size:.86rem}.sim-block b{display:block;margin-bottom:2px}
 #simOptions .opt:disabled{opacity:1;cursor:default}#simOptions .opt.correct{border:2px solid #36936a;background:#edf9f2}#simOptions .opt.wrong{border:2px solid #c65d54;background:#fff1f0}#simOptions .opt.selected:disabled{box-shadow:none}#simOptions .option-copy{min-width:0;overflow-wrap:anywhere;flex:1}#simOptions .option-status{display:block;font-size:.76rem;font-weight:900;margin-top:5px}#simOptions .correct .option-status{color:#145d3d}#simOptions .wrong .option-status{color:#8e1d14}
 #simModeDialog{width:min(460px,calc(100% - 28px));max-height:90dvh;overflow:auto;border:1px solid #e9e2d9;border-radius:20px;padding:20px;background:#fff;color:#171b22;box-shadow:0 20px 70px #0005}#simModeDialog::backdrop{background:#14181fbb}#simModeDialog h2{margin:0 0 7px}#simModeDialog p{margin:0 0 14px;color:var(--muted)}.mode-options{display:grid;gap:10px}.mode-choice{text-align:left;display:block;width:100%;padding:14px;border-radius:14px}.mode-choice b,.mode-choice small{display:block}.mode-choice small{font-weight:500;margin-top:4px;line-height:1.4}.mode-choice.primary small{color:#fff}.mode-cancel{margin-top:12px;width:100%}#simFeedback .cue{overflow-wrap:anywhere}#resumeFullSimBtn[hidden],#resumeGroupedSimBtn[hidden]{display:none!important}
+/* V3.13 — simulados individuais e pausa do cronômetro */
+.subject-individual-list{display:grid;gap:10px;margin-top:12px}.subject-individual{border:1px solid #e5e7eb;border-left:4px solid #2563eb;border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.subject-individual:nth-child(2){border-left-color:#9333ea}.subject-individual:nth-child(3){border-left-color:#ea580c}.subject-individual b,.subject-individual small{display:block}.subject-individual small{color:var(--muted);margin-top:4px}.subject-individual .complete-actions{flex-wrap:wrap}.sim-clock{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}.sim-clock button{font-size:.8rem;padding:7px 12px;min-height:38px}.sim-next,.sim-resume{background:#15803d;color:white;box-shadow:0 5px 12px #15803d22}.sim-next:hover,.sim-resume:hover{background:#166534}.sim-pause-btn{background:#9a4b0b;color:white}.sim-paused-panel{text-align:center;padding:22px 8px}.sim-paused-panel h2{margin:0 0 8px}.sim-paused-panel .controls{justify-content:center}.simtop>div:first-child{min-width:0;overflow-wrap:anywhere}.sim-paused-panel p{color:var(--muted)}.saved-extra-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.saved-extra-list button{white-space:normal;text-align:left}.subject-individual [hidden],#simModeResume[hidden],#extraSavedPanel[hidden]{display:none!important}
+@media(max-width:480px){.subject-individual{align-items:stretch;flex-direction:column}.subject-individual .complete-actions{width:100%}.subject-individual .complete-actions button{flex:1;min-width:0}.sim-clock .timer{font-size:.92rem}.sim-clock{gap:4px}.simtop{align-items:flex-start}}
 </style>
 </head>
 <body class="splash-lock">
@@ -279,6 +282,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
       <button type="button" onclick="toggleMainMenu(false);startSimulation()"><span>🎯</span><div><b>Simulado — 40 questões</b><small>Sorteio entre as 153 questões válidas</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);startFullSimulation()"><span>📚</span><div><b>Simulado completo</b><small>Todas as 153 questões válidas</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);startGroupedSimulation()"><span>📑</span><div><b>Simulado completo por matérias</b><small>Uma prova • três blocos • 153 questões</small></div></button>
+      <button type="button" onclick="toggleMainMenu(false);homeAnchor('individualSimPanel')"><span>📖</span><div><b>Simulados individuais por matéria</b><small>Legislação, Jurídicos e Profissionais</small></div></button>
       <div class="drawer-year-grid"><button type="button" onclick="toggleMainMenu(false);startYearSimulation(2023)">2023</button><button type="button" onclick="toggleMainMenu(false);startYearSimulation(2024)">2024</button><button type="button" onclick="toggleMainMenu(false);startYearSimulation(2025)">2025</button><button type="button" onclick="toggleMainMenu(false);startYearSimulation(2026)">2026</button></div>
       <div class="drawer-divider"></div>
       <div class="drawer-section-label">Estudo e revisão</div>
@@ -313,7 +317,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
     <div class="panel primary-sim-card">
       <div class="eyebrow-home">Ação principal</div>
       <h2>🎯 Simulado — 40 questões</h2>
-      <p>Treine no formato principal: 40 questões sorteadas entre as provas mais recentes, sem revelar o gabarito durante a tentativa.</p>
+      <p>Treine no formato principal: 40 questões sorteadas entre as provas mais recentes, com correção imediata no modo treinamento ou gabarito ao final no modo prova.</p>
       <button class="primary" type="button" onclick="startSimulation()">Iniciar simulado de 40</button>
     </div>
 
@@ -325,6 +329,8 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
       <div><div class="eyebrow-home">Treino por matérias</div><h2>📑 Simulado completo por matérias</h2><p>Uma única prova com as questões válidas dos quatro anos, em três blocos consecutivos. Andamento salvo separadamente.</p><div class="subject-summary" id="groupedSummary"></div></div>
       <div class="complete-actions"><button class="secondary" id="resumeGroupedSimBtn" type="button" onclick="resumeFullSimulation('grouped')" hidden>Continuar por matérias</button><button class="primary" type="button" onclick="startGroupedSimulation()">Iniciar por matérias</button></div>
     </div>
+    <div class="panel grouped-sim-card" id="individualSimPanel"><div class="eyebrow-home">Estudo específico</div><h2>📖 Simulados individuais por matéria</h2><p class="muted">Questões dos quatro anos, em ordem cronológica. Cada matéria tem seu próprio andamento.</p><div id="individualSimList" class="subject-individual-list"></div></div>
+    <div class="panel" id="extraSavedPanel" hidden><h2>⏱ Continuar outros simulados</h2><p class="muted">Andamentos de simulados de 40 questões e por ano.</p><div class="saved-extra-list" id="extraSavedList"></div></div>
   </div>
 
   <div class="panel home-progress-card">
@@ -412,19 +418,23 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 
 <section id="simulation" class="hidden">
   <div class="panel">
-    <div class="simtop"><div><b id="simTitle">Simulado</b><div class="sim-mode-badge" id="simModeBadge">40 questões</div><div class="muted" id="simCount"></div></div><div class="timer" id="timer">00:00:00</div></div>
+    <div class="simtop"><div><b id="simTitle">Simulado</b><div class="sim-mode-badge" id="simModeBadge">40 questões</div><div class="muted" id="simCount"></div></div><div class="sim-clock"><div class="timer" id="timer">00:00:00</div><button class="secondary sim-pause-btn" id="simPauseBtn" type="button" onclick="toggleSimPause()" aria-pressed="false">Ⅱ Pausar</button></div></div>
     <div class="progress"><i id="simProgress"></i></div>
+    <div id="simQuestionBody">
     <div class="qhead"><div class="chips" id="simChips"></div><button class="secondary" onclick="confirmExitSimulation()">Sair</button></div>
     <div id="simBlock" class="sim-block hidden"></div>
     <div class="stem" id="simStem"></div><div class="options" id="simOptions"></div>
     <div id="simFeedback" class="feedback hidden" role="status" aria-live="polite"></div>
-    <div class="controls"><button class="secondary" onclick="prevSim()">Anterior</button><div class="right"><button class="secondary" onclick="nextSim()">Próxima</button><button class="primary" onclick="finishSimulation()">Finalizar</button></div></div>
+    <div class="controls"><button class="secondary" onclick="prevSim()">Anterior</button><div class="right"><button class="secondary sim-next" onclick="nextSim()">Próxima →</button><button class="primary" onclick="finishSimulation()">Finalizar</button></div></div>
+    </div>
+    <div id="simPausedPanel" class="sim-paused-panel hidden" role="status"><h2>Ⅱ Simulado pausado</h2><p>O cronômetro está congelado. Suas respostas e seu andamento estão salvos.</p><div class="controls"><button class="secondary" type="button" onclick="confirmExitSimulation()">Sair e continuar depois</button></div></div>
   </div>
 </section>
 
 <dialog id="simModeDialog" aria-labelledby="simModeTitle" aria-describedby="simModeDescription">
   <h2 id="simModeTitle">Escolha o modo</h2><p id="simModeDescription"></p>
   <div class="mode-options"><button class="primary mode-choice" type="button" autofocus onclick="confirmSimMode('training')"><b>📘 Modo treinamento — recomendado</b><small>Veja a resposta correta assim que selecionar uma alternativa. A resposta fica bloqueada.</small></button><button class="secondary mode-choice" type="button" onclick="confirmSimMode('exam')"><b>📝 Modo prova</b><small>Altere suas respostas livremente e veja o resultado somente ao finalizar.</small></button></div>
+  <button class="secondary mode-cancel sim-resume" id="simModeResume" type="button" onclick="resumePendingSimulation()" hidden>Continuar andamento salvo</button>
   <button class="secondary mode-cancel" type="button" onclick="closeSimMode()">Cancelar</button>
 </dialog>
 <section id="report" class="hidden"><div class="panel report" id="reportBox"></div></section>
@@ -467,7 +477,7 @@ function saveMeta(){localStorage.setItem(META_KEY,JSON.stringify(meta))}
 function homeAnchor(id){clearInterval(timerInt);show('home');setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}),40)}
 function normalizeSearch(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchOriginalProofs(){const input=document.getElementById('proofSearch');const out=document.getElementById('proofResults');const yf=document.getElementById('proofYear');if(!input||!out||!yf)return;const term=normalizeSearch(input.value.trim());const year=yf.value;if(term.length<2){out.innerHTML='<div class="empty small-empty">Digite ao menos 2 caracteres para pesquisar nas provas.</div>';return;}const hits=QUESTIONS.filter(q=>(year==='all'||String(q.year)===year)&&normalizeSearch([q.stem,...Object.values(q.options||{}),q.cue||'',q.subject].join(' ')).includes(term)).slice(0,40);out.innerHTML=hits.length?hits.map(q=>`<div class="proof-result"><div class="proof-result-head">${chip('EAP '+q.year)}${chip('Questão '+q.number)}${chip(q.subject)}</div><p>${escapeHtml(q.stem)}</p><a href="provas/EAP-${q.year}.pdf" target="_blank" rel="noopener">Abrir prova original ↗</a></div>`).join(''):'<div class="empty small-empty">Nenhum resultado encontrado.</div>';}
-function importProgressFile(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data.progress!=='object'||Array.isArray(data.progress))throw new Error('Formato inválido');if(!confirm('Importar este backup e substituir o progresso atual neste aparelho?'))return;progress=data.progress||{};meta=data.meta&&typeof data.meta==='object'?data.meta:{simulations:[]};localStorage.setItem(KEY,JSON.stringify(progress));if(data.fullSimDraft)localStorage.setItem(FULL_SIM_DRAFT_KEY,JSON.stringify(data.fullSimDraft));else localStorage.removeItem(FULL_SIM_DRAFT_KEY);if(data.groupedSimDraft)localStorage.setItem(GROUPED_SIM_DRAFT_KEY,JSON.stringify(data.groupedSimDraft));else localStorage.removeItem(GROUPED_SIM_DRAFT_KEY);saveMeta();updateHome();alert('Progresso importado com sucesso.');}catch(e){alert('Não foi possível importar o arquivo. Verifique se ele é um backup válido do Preparatório EDP.');}finally{ev.target.value=''}};reader.readAsText(file)}
+function importProgressFile(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data.progress!=='object'||Array.isArray(data.progress))throw new Error('Formato inválido');if(!confirm('Importar este backup e substituir o progresso atual neste aparelho?'))return;if(activeScreenId()==='simulation'){simFinished=true;goHome()}progress=data.progress||{};meta=data.meta&&typeof data.meta==='object'?data.meta:{simulations:[]};localStorage.setItem(KEY,JSON.stringify(progress));if(data.fullSimDraft)localStorage.setItem(FULL_SIM_DRAFT_KEY,JSON.stringify(data.fullSimDraft));else localStorage.removeItem(FULL_SIM_DRAFT_KEY);if(data.groupedSimDraft)localStorage.setItem(GROUPED_SIM_DRAFT_KEY,JSON.stringify(data.groupedSimDraft));else localStorage.removeItem(GROUPED_SIM_DRAFT_KEY);for(const mode of EXTRA_MODES){const draft=data.extraSimDrafts?.[mode];if(draft)localStorage.setItem(draftKey(mode),JSON.stringify(draft));else localStorage.removeItem(draftKey(mode))}saveMeta();updateHome();alert('Progresso importado com sucesso.');}catch(e){alert('Não foi possível importar o arquivo. Verifique se ele é um backup válido do Preparatório EDP.');}finally{ev.target.value=''}};reader.readAsText(file)}
 let deferredInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installBtn');if(b)b.hidden=false});document.addEventListener('click',async e=>{if(e.target?.id==='installBtn'&&deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;e.target.hidden=true}});window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.hidden=true});if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 window.addEventListener('DOMContentLoaded',()=>{document.getElementById('proofSearch')?.addEventListener('input',searchOriginalProofs);document.getElementById('proofYear')?.addEventListener('change',searchOriginalProofs)});
 
@@ -481,15 +491,20 @@ let flashPool=[],flashIndex=0;
 let simPool=[],simIndex=0,simAnswers={},timerStart=0,timerInt=null,simElapsedBase=0,simMode='random40',simTitle='Simulado — 40 questões';
 const FULL_SIM_DRAFT_KEY='edp_full_sim_draft_v1';
 const GROUPED_SIM_DRAFT_KEY='edp_grouped_sim_draft_v1';
-let simFeedbackMode='training',pendingSim=null,simFinished=false;
-function isSavedSim(mode=simMode){return mode==='complete'||mode==='grouped'}
-function draftKey(mode='complete'){return mode==='grouped'?GROUPED_SIM_DRAFT_KEY:FULL_SIM_DRAFT_KEY}
-function fullTitle(mode){return mode==='grouped'?`Simulado completo por matérias — ${VALID.length} questões`:`Simulado completo — ${VALID.length} questões`}
+let simFeedbackMode='training',pendingSim=null,simFinished=false,simPaused=false,simLastSaved=0;
+const SUBJECT_MODES=['subject-legislation','subject-legal','subject-professional'];
+const EXTRA_MODES=[...SUBJECT_MODES,'random40','year-2023','year-2024','year-2025','year-2026'];
+const SAVED_MODES=['complete','grouped',...EXTRA_MODES];
+function isSavedSim(mode=simMode){return SAVED_MODES.includes(mode)}
+function draftKey(mode='complete'){return mode==='grouped'?GROUPED_SIM_DRAFT_KEY:mode==='complete'?FULL_SIM_DRAFT_KEY:isSavedSim(mode)?'edp_sim_draft_v1_'+mode:null}
+function expectedPool(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return VALID.filter(q=>q.subject===SUBJECTS[si]);if(/^year-20(23|24|25|26)$/.test(mode))return VALID.filter(q=>q.year===Number(mode.slice(5)));return VALID}
+function fullTitle(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return `${SUBJECTS[si]} — ${expectedPool(mode).length} questões`;if(mode==='random40')return 'Simulado — 40 questões';if(mode.startsWith('year-'))return `Simulado EAP ${mode.slice(5)} — ${expectedPool(mode).length} questões válidas`;return mode==='grouped'?`Simulado completo por matérias — ${VALID.length} questões`:`Simulado completo — ${VALID.length} questões`}
+function startSubjectSimulation(i){const mode=SUBJECT_MODES[i];if(!mode)return;requestSimMode(expectedPool(mode).sort((a,b)=>a.year-b.year||a.number-b.number),mode,fullTitle(mode))}
 function loadProgress(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function saveProgress(){localStorage.setItem(KEY,JSON.stringify(progress));updateHome()}
 function st(id){if(!progress[id])progress[id]={attempts:0,correct:0,wrong:0,streak:0,hard:false};return progress[id]}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){['home','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('internal-mode',id!=='home');const menu=document.getElementById('menuOverlay');if(menu){menu.classList.remove('open');document.body.classList.remove('menu-open')}if(id!=='home')ensureBackGuard();window.scrollTo({top:0,behavior:'smooth'})}
+function show(id){if(id!=='simulation'&&activeScreenId()==='simulation'){if(!simFinished)saveFullSimDraft();clearInterval(timerInt);}['home','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('internal-mode',id!=='home');const menu=document.getElementById('menuOverlay');if(menu){menu.classList.remove('open');document.body.classList.remove('menu-open')}if(id!=='home')ensureBackGuard();window.scrollTo({top:0,behavior:'smooth'})}
 function qlabel(q){return `EAP ${q.year} • Questão ${String(q.number).padStart(2,'0')}`}
 function chip(text,extra=''){return `<span class="chip ${extra}">${text}</span>`}
 function filtered(includeAnn=false){let y=document.getElementById('filterYear').value,s=document.getElementById('filterSubject').value;return QUESTIONS.filter(q=>(includeAnn||!q.annulled)&&(y==='all'||String(q.year)===y)&&(s==='all'||q.subject===s))}
@@ -503,6 +518,8 @@ function updateHome(){
   if(reviewEl)reviewEl.textContent=review;
   const resume=document.getElementById('resumeFullSimBtn');if(resume)resume.hidden=!loadFullSimDraft();
   const grouped=document.getElementById('resumeGroupedSimBtn');if(grouped)grouped.hidden=!loadFullSimDraft('grouped');
+  const individual=document.getElementById('individualSimList');if(individual)individual.innerHTML=SUBJECT_MODES.map((mode,i)=>`<div class="subject-individual"><div><b>${escapeHtml(SUBJECTS[i])}</b><small>${expectedPool(mode).length} questões • 2023 a 2026</small></div><div class="complete-actions"><button type="button" class="secondary" onclick="resumeFullSimulation('${mode}')" ${loadFullSimDraft(mode)?'':'hidden'}>Continuar</button><button type="button" class="primary" onclick="startSubjectSimulation(${i})">Iniciar</button></div></div>`).join('');
+  const extras=EXTRA_MODES.filter(mode=>!SUBJECT_MODES.includes(mode)&&loadFullSimDraft(mode));document.getElementById('extraSavedPanel').hidden=!extras.length;document.getElementById('extraSavedList').innerHTML=extras.map(mode=>`<button class="secondary" type="button" onclick="resumeFullSimulation('${mode}')">Continuar • ${escapeHtml(fullTitle(mode))}</button>`).join('');
   const summary=document.getElementById('groupedSummary');if(summary)summary.innerHTML=SUBJECTS.map(subject=>chip(`${subject}: ${VALID.filter(q=>q.subject===subject).length}`)).join('');
 }
 function startDirected(){let pool=filtered(document.getElementById('includeAnnulled').checked);if(!pool.length)return alert('Nenhuma questão nesse filtro.');startStudy(shuffle(pool),'directed')}
@@ -518,17 +535,23 @@ function startFlashcards(){flashPool=shuffle(VALID);flashIndex=0;show('flash');r
 function renderFlash(){if(flashIndex>=flashPool.length){showReportSimple('Flashcards concluídos','Você passou por todas as questões válidas.');return}let q=flashPool[flashIndex];document.getElementById('flashChips').innerHTML=chip(qlabel(q))+chip(q.subject);document.getElementById('flashProgress').style.width=(flashIndex/flashPool.length*100)+'%';document.getElementById('flashStem').textContent=q.stem;document.getElementById('flashAnswer').classList.add('hidden');document.getElementById('flashAnswer').innerHTML='';document.getElementById('revealBtn').classList.remove('hidden');document.getElementById('flashRate').classList.add('hidden')}
 function revealFlash(){let q=flashPool[flashIndex];document.getElementById('flashAnswer').innerHTML=`<b>Resposta: ${q.answer}</b><div style="margin-top:7px">${escapeHtml(q.options[q.answer])}</div><div class="muted" style="margin-top:8px"><b>Gatilho:</b> ${escapeHtml(q.cue)}</div>`;document.getElementById('flashAnswer').classList.remove('hidden');document.getElementById('revealBtn').classList.add('hidden');document.getElementById('flashRate').classList.remove('hidden')}
 function rateFlash(ok){let q=flashPool[flashIndex],x=st(q.id);x.attempts++;if(ok){x.correct++;x.streak++}else{x.wrong++;x.streak=0}saveProgress();flashIndex++;renderFlash()}
-function getElapsedSeconds(){return simElapsedBase+Math.max(0,Math.floor((Date.now()-timerStart)/1000))}
+function getElapsedMs(){return simElapsedBase+(simPaused?0:Math.max(0,Date.now()-timerStart))}
+function getElapsedSeconds(){return Math.floor(getElapsedMs()/1000)}
+function syncPauseUI(){const b=document.getElementById('simPauseBtn');b.textContent=simPaused?'▶ Retomar':'Ⅱ Pausar';b.classList.toggle('sim-resume',simPaused);b.classList.toggle('sim-pause-btn',!simPaused);b.setAttribute('aria-pressed',String(simPaused));document.getElementById('simQuestionBody').classList.toggle('hidden',simPaused);document.getElementById('simPausedPanel').classList.toggle('hidden',!simPaused)}
+function toggleSimPause(){if(simFinished||activeScreenId()!=='simulation')return;if(simPaused){timerStart=Date.now();simPaused=false}else{simElapsedBase=getElapsedMs();simPaused=true}syncPauseUI();updateTimer();saveFullSimDraft()}
+function startClock(){clearInterval(timerInt);timerStart=Date.now();simLastSaved=Date.now();timerInt=setInterval(()=>{updateTimer();if(!simPaused&&Date.now()-simLastSaved>=5000)saveFullSimDraft(false)},1000);syncPauseUI()}
 function formatElapsed(total){let h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
-function loadFullSimDraft(mode='complete'){try{const d=JSON.parse(localStorage.getItem(draftKey(mode)));if(!d||!Array.isArray(d.poolIds)||!d.poolIds.length)return null;return d}catch(e){return null}}
-function saveFullSimDraft(){if(!isSavedSim()||!simPool.length||simFinished)return;const draft={version:2,feedbackMode:simFeedbackMode,savedAt:new Date().toISOString(),poolIds:simPool.map(q=>q.id),index:simIndex,answers:simAnswers,elapsed:getElapsedSeconds()};localStorage.setItem(draftKey(simMode),JSON.stringify(draft));updateHome()}
+function loadFullSimDraft(mode='complete'){if(!isSavedSim(mode))return null;try{const d=JSON.parse(localStorage.getItem(draftKey(mode)));if(!d||!Array.isArray(d.poolIds)||!d.poolIds.length)return null;return d}catch(e){return null}}
+function saveFullSimDraft(refresh=true){if(!isSavedSim()||!simPool.length||simFinished)return;const draft={version:3,feedbackMode:simFeedbackMode,savedAt:new Date().toISOString(),poolIds:simPool.map(q=>q.id),index:simIndex,answers:simAnswers,elapsed:getElapsedSeconds(),elapsedMs:getElapsedMs(),paused:simPaused};localStorage.setItem(draftKey(simMode),JSON.stringify(draft));simLastSaved=Date.now();if(refresh)updateHome()}
 function clearFullSimDraft(mode='complete'){localStorage.removeItem(draftKey(mode));updateHome()}
 function requestSimMode(pool,mode,title){
   if(!pool.length)return alert('Nenhuma questão disponível para este simulado.');
   pendingSim={pool,mode,title};document.getElementById('simModeDescription').textContent=title;
+  document.getElementById('simModeResume').hidden=!loadFullSimDraft(mode);
   const dialog=document.getElementById('simModeDialog');if(!dialog.open)dialog.showModal();
 }
 function closeSimMode(){pendingSim=null;document.getElementById('simModeDialog').close()}
+function resumePendingSimulation(){if(!pendingSim)return;const mode=pendingSim.mode;closeSimMode();resumeFullSimulation(mode)}
 function confirmSimMode(feedbackMode){
   if(!pendingSim||!['training','exam'].includes(feedbackMode))return;
   const {pool,mode,title}=pendingSim;closeSimMode();
@@ -537,17 +560,19 @@ function confirmSimMode(feedbackMode){
   startSimWithPool(pool,mode,title,feedbackMode);
 }
 function startSimWithPool(pool,mode,title,feedbackMode){
-  simPool=[...pool];simIndex=0;simAnswers={};simElapsedBase=0;simMode=mode;simTitle=title;simFeedbackMode=feedbackMode;simFinished=false;timerStart=Date.now();clearInterval(timerInt);timerInt=setInterval(updateTimer,1000);show('simulation');renderSim();updateTimer();if(isSavedSim())saveFullSimDraft();
+  simPool=[...pool];simIndex=0;simAnswers={};simElapsedBase=0;simMode=mode;simTitle=title;simFeedbackMode=feedbackMode;simFinished=false;simPaused=false;startClock();show('simulation');renderSim();updateTimer();if(isSavedSim())saveFullSimDraft();
 }
 function startSimulation(){requestSimMode(shuffle(VALID).slice(0,40),'random40','Simulado — 40 questões')}
 function startFullSimulation(){requestSimMode([...VALID].sort((a,b)=>a.year-b.year||a.number-b.number),'complete',fullTitle('complete'))}
 function startGroupedSimulation(){const pool=[...VALID].sort((a,b)=>SUBJECTS.indexOf(a.subject)-SUBJECTS.indexOf(b.subject)||a.year-b.year||a.number-b.number);requestSimMode(pool,'grouped',fullTitle('grouped'))}
 function resumeFullSimulation(mode='complete'){
+  if(activeScreenId()==='simulation'&&!simFinished){if(!confirm('Sair do simulado atual e continuar outro andamento?'))return;saveFullSimDraft();}
   const d=loadFullSimDraft(mode);if(!d)return alert('Não há simulado salvo para continuar.');
   const map=new Map(VALID.map(q=>[q.id,q]));const pool=d.poolIds.map(id=>map.get(id)).filter(Boolean);
-  if(pool.length!==VALID.length||new Set(pool.map(q=>q.id)).size!==VALID.length){return alert('O banco de questões mudou ou o andamento é inválido. Inicie um novo simulado.');}
+  const expected=expectedPool(mode),size=mode==='random40'?Math.min(40,expected.length):expected.length,allowed=new Set(expected.map(q=>q.id));
+  if(pool.length!==size||d.poolIds.length!==size||new Set(pool.map(q=>q.id)).size!==size||pool.some(q=>!allowed.has(q.id))){return alert('O banco de questões mudou ou o andamento é inválido. Inicie um novo simulado.');}
   simPool=pool;simIndex=Math.max(0,Math.min(Math.trunc(Number(d.index)||0),pool.length-1));simAnswers={};for(const q of pool){const ans=d.answers?.[q.id];if(['A','B','C','D'].includes(ans))simAnswers[q.id]=ans;}
-  simElapsedBase=Math.max(0,Number(d.elapsed)||0);simMode=mode;simTitle=fullTitle(mode);simFeedbackMode=d.feedbackMode==='training'?'training':'exam';simFinished=false;timerStart=Date.now();clearInterval(timerInt);timerInt=setInterval(updateTimer,1000);show('simulation');renderSim();updateTimer();
+  const ms=Number(d.elapsedMs??Number(d.elapsed)*1000);simElapsedBase=Number.isFinite(ms)?Math.max(0,ms):0;simMode=mode;simTitle=fullTitle(mode);simFeedbackMode=d.feedbackMode==='training'?'training':'exam';simFinished=false;simPaused=d.paused===true;startClock();show('simulation');renderSim();updateTimer();saveFullSimDraft();
 }
 function startYearSimulation(year){
   const pool=VALID.filter(q=>q.year===Number(year)).sort((a,b)=>a.number-b.number);
@@ -568,16 +593,16 @@ function renderSim(){
   const fb=document.getElementById('simFeedback');fb.className='feedback hidden';fb.innerHTML='';
   if(revealed){const ok=sel===q.answer;fb.className='feedback '+(ok?'ok':'bad');fb.innerHTML=`<b>${ok?'✓ Você acertou!':'✗ Você errou!'} Resposta correta: ${q.answer}.</b>${q.cue?`<div class="cue"><b>Gatilho de memorização:</b> ${escapeHtml(q.cue)}</div>`:''}`;}
 }
-function selectSim(L){if(simFinished||activeScreenId()!=='simulation'||!['A','B','C','D'].includes(L))return;const q=simPool[simIndex];if(!q||(simFeedbackMode==='training'&&simAnswers[q.id]))return;simAnswers[q.id]=L;if(isSavedSim())saveFullSimDraft();renderSim()}
-function nextSim(){if(simIndex<simPool.length-1){simIndex++;if(isSavedSim())saveFullSimDraft();renderSim()}else finishSimulation()}
-function prevSim(){if(simIndex>0){simIndex--;if(isSavedSim())saveFullSimDraft();renderSim()}}
+function selectSim(L){if(simPaused||simFinished||activeScreenId()!=='simulation'||!['A','B','C','D'].includes(L))return;const q=simPool[simIndex];if(!q||(simFeedbackMode==='training'&&simAnswers[q.id]))return;simAnswers[q.id]=L;if(isSavedSim())saveFullSimDraft();renderSim()}
+function nextSim(){if(simPaused||simFinished||activeScreenId()!=='simulation')return;if(simIndex<simPool.length-1){simIndex++;if(isSavedSim())saveFullSimDraft();renderSim()}else finishSimulation()}
+function prevSim(){if(simPaused||simFinished||activeScreenId()!=='simulation')return;if(simIndex>0){simIndex--;if(isSavedSim())saveFullSimDraft();renderSim()}}
 function simBreakdownHtml(){
   const groups=[['Legislação Institucional',simPool.filter(q=>q.subject==='Legislação Institucional')],['Conhecimentos Jurídicos',simPool.filter(q=>q.subject==='Conhecimentos Jurídicos')],['Conhecimentos Profissionais',simPool.filter(q=>q.subject==='Conhecimentos Profissionais')]].filter(([,arr])=>arr.length);
   const rows=groups.map(([name,arr])=>{const c=arr.filter(q=>simAnswers[q.id]===q.answer).length;return `<div class="barrow"><span>${name.replace('Conhecimentos ','')}</span><div class="bar"><i style="width:${Math.round(c/arr.length*100)}%"></i></div><b>${c}/${arr.length}</b></div>`}).join('');
   return rows?`<h3>Desempenho por matéria</h3>${rows}`:'';
 }
 function finishSimulation(){
-  if(simFinished||!simPool.length)return;
+  if(simPaused||simFinished||!simPool.length||activeScreenId()!=='simulation')return;
   const total=simPool.length,unanswered=total-Object.keys(simAnswers).length;
   if(unanswered&&!confirm(`Ainda há ${unanswered} questão(ões) sem resposta. Finalizar mesmo assim?`))return;
   simFinished=true;clearInterval(timerInt);const elapsed=formatElapsed(getElapsedSeconds());let correct=0,wrong=[];
@@ -588,7 +613,7 @@ function finishSimulation(){
 function retrySimErrors(){let p=window._lastWrong||[];if(!p.length)return goHome();startStudy(p,'sim-errors')}
 function confirmExitSimulation(){
   const msg=isSavedSim()?'Sair do simulado? Seu andamento ficará salvo neste aparelho para continuar depois.':'Sair do simulado atual? As respostas desta tentativa não serão contabilizadas.';
-  if(confirm(msg)){if(isSavedSim())saveFullSimDraft();clearInterval(timerInt);goHome()}
+  if(confirm(msg)){goHome()}
 }
 function showReportSimple(title,text){show('report');document.getElementById('reportBox').innerHTML=`<h2>${title}</h2><p>${text}</p><div class="controls"><button class="primary" onclick="goHome()">Voltar ao início</button></div>`}
 function showStats(){show('statsPage');let groups=[['2023',VALID.filter(q=>q.year===2023)],['2024',VALID.filter(q=>q.year===2024)],['2025',VALID.filter(q=>q.year===2025)],['2026',VALID.filter(q=>q.year===2026)],['Legislação',VALID.filter(q=>q.subject==='Legislação Institucional')],['Jurídicos',VALID.filter(q=>q.subject==='Conhecimentos Jurídicos')],['Profissionais',VALID.filter(q=>q.subject==='Conhecimentos Profissionais')]];let rows=groups.map(([name,arr])=>{let a=0,c=0;arr.forEach(q=>{let x=progress[q.id];if(x){a+=x.attempts||0;c+=x.correct||0}});let pct=a?Math.round(c/a*100):0;return `<div class="barrow"><span>${name}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join('');let hardest=VALID.map(q=>({q,w:progress[q.id]?.wrong||0})).filter(x=>x.w).sort((a,b)=>b.w-a.w).slice(0,10);let sims=(meta.simulations||[]).slice(0,10);let simHtml=sims.length?sims.map(s=>`<div class="review-item"><b>${s.correct}/${s.total||40} — ${s.pct}%</b><div class="muted">${escapeHtml(s.title||'Simulado')} • ${s.feedbackMode==='training'?'Treinamento':'Prova'} • ${new Date(s.date).toLocaleString('pt-BR')} • ${s.elapsed||'tempo não registrado'}</div></div>`).join(''):'<div class="empty">Nenhum simulado concluído ainda.</div>';document.getElementById('statsBox').innerHTML=`<h3>Taxa de acerto</h3>${rows}<h3 style="margin-top:20px">Histórico de simulados</h3>${simHtml}<h3 style="margin-top:20px">Mais erradas</h3>${hardest.length?hardest.map(x=>`<div class="review-item"><b>${qlabel(x.q)}</b> — ${x.w} erro(s)<div class="muted">${escapeHtml(x.q.cue)}</div></div>`).join(''):'<div class="empty">Nenhum erro registrado ainda.</div>'}`}
@@ -602,7 +627,7 @@ async function shareApp(){
   const title='Preparatório EDP — 3º Sargento QPBM';
   const text='Preparatório EDP — 3º Sargento QPBM\nSimulados, revisão e questões baseadas nas provas do EAP.\nAcesse pelo link abaixo.';
   const shareUrl=new URL('./',window.location.href);
-  shareUrl.search='?v=312';
+  shareUrl.search='?v=313';
   const url=shareUrl.href;
   try{
     if(navigator.share){
@@ -626,10 +651,11 @@ async function shareApp(){
     prompt('Compartilhe este link do Preparatório EDP:',url);
   }
 }
-function exportProgress(){let blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),progress,meta,fullSimDraft:loadFullSimDraft(),groupedSimDraft:loadFullSimDraft('grouped')},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso_edp_3_sargento_qpbm.json';a.click();URL.revokeObjectURL(a.href)}
-function resetProgress(){if(confirm('Zerar todo o histórico de acertos, erros, simulados, andamento salvo e marcações deste aparelho?')){progress={};meta={simulations:[]};localStorage.setItem(KEY,JSON.stringify(progress));localStorage.removeItem(FULL_SIM_DRAFT_KEY);localStorage.removeItem(GROUPED_SIM_DRAFT_KEY);saveMeta();updateHome()}}
+function exportProgress(){if(activeScreenId()==='simulation'&&!simFinished)saveFullSimDraft(false);let blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),progress,meta,fullSimDraft:loadFullSimDraft(),groupedSimDraft:loadFullSimDraft('grouped'),extraSimDrafts:Object.fromEntries(EXTRA_MODES.map(mode=>[mode,loadFullSimDraft(mode)]))},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso_edp_3_sargento_qpbm.json';a.click();URL.revokeObjectURL(a.href)}
+function resetProgress(){if(confirm('Zerar todo o histórico de acertos, erros, simulados, andamento salvo e marcações deste aparelho?')){if(activeScreenId()==='simulation'){simFinished=true;goHome()}progress={};meta={simulations:[]};localStorage.setItem(KEY,JSON.stringify(progress));localStorage.removeItem(FULL_SIM_DRAFT_KEY);localStorage.removeItem(GROUPED_SIM_DRAFT_KEY);for(const mode of EXTRA_MODES)localStorage.removeItem(draftKey(mode));saveMeta();updateHome()}}
 function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
-window.addEventListener('popstate',()=>{if(document.getElementById('simModeDialog').open){closeSimMode();if(activeScreenId()!=='home')ensureBackGuard();return}const menu=document.getElementById('menuOverlay');const about=document.getElementById('aboutOverlay');const active=activeScreenId();if(menu?.classList.contains('open')){menu.classList.remove('open');document.body.classList.remove('menu-open');if(active!=='home')ensureBackGuard();return}if(about?.classList.contains('open')){closeAbout();if(active!=='home')ensureBackGuard();return}if(active==='simulation'){const msg=isSavedSim()?'Sair do simulado? Seu andamento ficará salvo para continuar depois.':'Sair do simulado atual? As respostas desta tentativa não serão contabilizadas.';if(!confirm(msg)){ensureBackGuard();return}if(isSavedSim())saveFullSimDraft();clearInterval(timerInt);show('home');updateHome();return}if(active!=='home'){clearInterval(timerInt);show('home');updateHome();return}});
+window.addEventListener('popstate',()=>{if(document.getElementById('simModeDialog').open){closeSimMode();if(activeScreenId()!=='home')ensureBackGuard();return}const menu=document.getElementById('menuOverlay');const about=document.getElementById('aboutOverlay');const active=activeScreenId();if(menu?.classList.contains('open')){menu.classList.remove('open');document.body.classList.remove('menu-open');if(active!=='home')ensureBackGuard();return}if(about?.classList.contains('open')){closeAbout();if(active!=='home')ensureBackGuard();return}if(active==='simulation'){const msg=isSavedSim()?'Sair do simulado? Seu andamento ficará salvo para continuar depois.':'Sair do simulado atual? As respostas desta tentativa não serão contabilizadas.';if(!confirm(msg)){ensureBackGuard();return}clearInterval(timerInt);show('home');updateHome();return}if(active!=='home'){clearInterval(timerInt);show('home');updateHome();return}});
+window.addEventListener('pagehide',()=>{if(activeScreenId()==='simulation'&&!simFinished)saveFullSimDraft(false)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&activeScreenId()==='simulation'&&isSavedSim())saveFullSimDraft()});
 document.addEventListener('keydown',e=>{if(document.getElementById('simModeDialog').open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(document.getElementById('study').classList.contains('hidden')===false&&!studyAnswered&&/^[a-d]$/i.test(e.key))answerStudy(e.key.toUpperCase());if(document.getElementById('simulation').classList.contains('hidden')===false&&/^[a-d]$/i.test(e.key))selectSim(e.key.toUpperCase())});
 
