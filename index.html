@@ -239,6 +239,8 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 #edpWelcome{border:0;border-radius:22px;width:min(550px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;background:#f8f5ef;color:#20252d;overflow:auto;box-shadow:0 24px 90px #0007}#edpWelcome::backdrop{background:#171b21e8}body.edp-welcome-lock{overflow:hidden}.edp-welcome-head{background:linear-gradient(125deg,#20252d,#3b2a21);color:white;text-align:center;padding:22px 15px}.edp-welcome-head img{width:54px;height:54px;object-fit:contain;background:white;border-radius:13px;padding:3px}.edp-welcome-head h1{font-size:1.45rem;color:white;margin:7px 0}.edp-welcome-head p{margin:3px 0;color:#ffe2c3}.edp-welcome-content{padding:16px;display:grid;gap:12px}.edp-choice{background:white;border:1px solid #dcdfe4;border-radius:13px;padding:13px;display:grid;gap:8px}.edp-choice h2{font-size:1.05rem;margin:0;color:#192b40}.edp-choice ul{font-size:.88rem;margin:0;padding-left:20px;line-height:1.55}.edp-choice button{width:100%;min-height:44px}.edp-choice button:disabled{opacity:.55}.edp-welcome-status{font-size:.78rem;color:#48596a;overflow-wrap:anywhere;margin:0}.edp-welcome-privacy{font-size:.75rem;color:#48596a;margin:0;text-align:center}.edp-cloud{padding:10px 13px}.edp-cloud summary{cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem}.edp-cloud summary b{color:#18364e}.edp-cloud summary span{flex:1 1 150px;overflow-wrap:anywhere;color:#425569}.edp-cloud summary::marker{color:#d85b00}.edp-cloud:has(#edpCloudConflict:not([hidden])) summary{color:#a54b00}.edp-cloud [hidden],#edpPrivacy[hidden],#edpPrivacyMenu[hidden],#edpWelcome [hidden]{display:none!important}#edpPrivacy{margin:10px 0;padding:13px;border-radius:14px;background:#fff;border:1px solid #d5dce5;color:#21344a;font-size:.86rem}#edpPrivacy p{margin:6px 0}#edpPrivacy .cloud-actions{display:flex;flex-wrap:wrap;gap:8px}#edpPrivacy button{flex:1 1 140px;min-height:40px}
 /* V3.14.5 — configurações em rota própria */
 .edp-account-shortcut{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:.85rem;min-height:44px;cursor:pointer;color:#18364e;background:#fff}.edp-account-shortcut b{flex:0 0 auto}.edp-account-shortcut #edpHomeCloudStatus{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;color:#425569}.edp-account-chevron{font-size:1.3rem;color:#64748b;line-height:1}.edp-settings-page{max-width:760px;margin:0 auto 16px;color:#202b38}.edp-settings-intro{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 4px 4px}.edp-settings-intro h1{font-size:1.55rem;line-height:1.2;margin:0;color:#182b41}.edp-settings-intro p{font-size:.85rem;color:#526275;margin:5px 0}.edp-settings-home{flex-shrink:0;min-height:44px}.edp-settings-card{padding:18px;margin:12px 0}.edp-settings-card h2{font-size:1.1rem;margin:0 0 10px}.edp-settings-card #edpCloudStatus{font-weight:600}.edp-settings-card .edp-maintenance{gap:10px}.edp-settings-card .edp-maintenance button{min-height:50px;padding:12px 14px}.edp-settings-card .edp-maintenance .primary small{color:#fff}.edp-settings-card summary{cursor:pointer;font-weight:700;padding:12px 2px}.edp-settings-return{width:100%;min-height:48px;margin:4px 0 8px}.edp-settings-intro h1:focus{outline:none}@media(max-width:430px){.edp-settings-card{padding:14px}.edp-settings-intro h1{font-size:1.35rem}.edp-account-shortcut{gap:6px;flex-wrap:wrap}.edp-account-shortcut #edpHomeCloudStatus{flex:1 1 110px}}
+</style><style>
+.edp-original-stem{font-weight:400;max-width:100%;overflow-wrap:anywhere}.edp-original-paper{width:100%;max-width:660px;margin:0 auto;background:white;border:1px solid #e0e4e8;border-radius:10px;padding:6px;box-sizing:border-box}.edp-original-paper img{display:block;width:100%;height:auto;margin:0 auto}.edp-original-paper img+img{border-top:1px dashed #d0d5dd;padding-top:5px;margin-top:5px}.edp-original-text{max-width:660px;margin:10px auto;font-size:.9rem}.edp-original-text div{white-space:pre-wrap;font-weight:400;margin-top:8px}.edp-original-text summary{cursor:pointer;color:#34495e}.edp-original-options{display:block!important;max-width:660px;margin:12px auto}.edp-answer-prompt{display:block;margin-bottom:8px}.edp-answer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.edp-answer-grid .opt{min-height:48px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;min-width:0;padding:10px}.edp-annulled{padding:12px;background:#f1f3f5;border:1px solid #c8ced4;color:#344054;border-radius:10px;font-weight:700}.edp-original-options .opt.selected{border-width:2px}.edp-original-paper img{object-fit:contain}
 </style></head>
 <body class="splash-lock">
 <div id="appSplash" class="app-splash" role="status" aria-label="Abrindo Preparatório EDP">
@@ -347,6 +349,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
       <div class="complete-actions"><button class="secondary" id="resumeGroupedSimBtn" type="button" onclick="resumeFullSimulation('grouped')" hidden>Continuar por matérias</button><button class="primary" type="button" onclick="startGroupedSimulation()">Iniciar por matérias</button></div>
     </div>
     <div class="panel grouped-sim-card" id="individualSimPanel"><div class="eyebrow-home">Estudo específico</div><h2>📖 Simulados individuais por matéria</h2><p class="muted">Questões dos quatro anos, em ordem cronológica. Cada matéria tem seu próprio andamento.</p><p id="edpSubjectOverall"></p><div id="individualSimList" class="subject-individual-list"></div></div>
+    <div class="panel grouped-sim-card" id="annualSimPanel"><div class="eyebrow-home">Provas anteriores</div><h2>📝 Provas originais do EAP por ano</h2><p class="muted">Cadernos originais de 40 questões, na ordem das matérias e das alternativas. Questões anuladas são exibidas, mas não entram na nota.</p><p id="edpAnnualOverall"></p><div id="annualSimList" class="subject-individual-list"></div></div>
     <div class="panel" id="extraSavedPanel" hidden><h2>⏱ Continuar outros simulados</h2><p class="muted">Andamentos de simulados de 40 questões e por ano.</p><div class="saved-extra-list" id="extraSavedList"></div></div>
   </div>
 
@@ -496,7 +499,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 <footer class="site-footer">
   <blockquote>“Mais poder tem o sábio do que o forte, e o homem de conhecimento, mais do que o robusto.”</blockquote>
   <div class="footer-signature"><span>Provérbios 24:5</span><i>•</i><span>Elias Galliano</span></div>
-  <div class="edp-version">V3.14.5 · 08/12/2026 · Preparatório EDP</div>
+  <div class="edp-version">V3.14.6 · 08/12/2026 · Preparatório EDP</div>
 </footer>
 </main>
 </div>
@@ -505,7 +508,11 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 <script src="cloud-core.js?v=3144"></script>
 <script src="cloud-sync.js?v=3144"></script>
 <script src="welcome-analytics.js"></script>
-<script src="study-ui144.js?v=3144"></script>
+<script src="study-ui144.js?v=3146"></script>
+<script src="eap-original-2023-146.js"></script>
+<script src="eap-original-2024-146.js"></script>
+<script src="eap-original-2025-146.js"></script>
+<script src="eap-original-2026-146.js"></script>
 <script>
 
 const EDP_BACK_GUARD='edp-back-guard-v1';
@@ -541,12 +548,17 @@ const FULL_SIM_DRAFT_KEY='edp_full_sim_draft_v1';
 const GROUPED_SIM_DRAFT_KEY='edp_grouped_sim_draft_v1';
 let simFeedbackMode='training',pendingSim=null,simFinished=false,simPaused=false,simLastSaved=0;
 const SUBJECT_MODES=['subject-legislation','subject-legal','subject-professional'];
+const YEAR_MODES=['year-2026','year-2025','year-2024','year-2023'];
 const EXTRA_MODES=[...SUBJECT_MODES,'random40','year-2023','year-2024','year-2025','year-2026'];
+function isAnnual(mode=simMode){return YEAR_MODES.includes(mode)}
+function annualPool(mode){return QUESTIONS.filter(q=>q.year===Number(mode.slice(5))).sort((a,b)=>a.number-b.number)}
+function scoredPool(pool=simPool){return pool.filter(q=>!q.annulled)}
+function countAnswered(pool=simPool,answers=simAnswers){return scoredPool(pool).filter(q=>['A','B','C','D'].includes(answers[q.id])).length}
 const SAVED_MODES=['complete','grouped',...EXTRA_MODES];
 function isSavedSim(mode=simMode){return SAVED_MODES.includes(mode)}
 function draftKey(mode='complete'){return mode==='grouped'?GROUPED_SIM_DRAFT_KEY:mode==='complete'?FULL_SIM_DRAFT_KEY:isSavedSim(mode)?'edp_sim_draft_v1_'+mode:null}
-function expectedPool(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return VALID.filter(q=>q.subject===SUBJECTS[si]);if(/^year-20(23|24|25|26)$/.test(mode))return VALID.filter(q=>q.year===Number(mode.slice(5)));return VALID}
-function fullTitle(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return `${SUBJECTS[si]} — ${expectedPool(mode).length} questões`;if(mode==='random40')return 'Simulado — 40 questões';if(mode.startsWith('year-'))return `Simulado EAP ${mode.slice(5)} — ${expectedPool(mode).length} questões válidas`;return mode==='grouped'?`Simulado completo por matérias — ${VALID.length} questões`:`Simulado completo — ${VALID.length} questões`}
+function expectedPool(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return VALID.filter(q=>q.subject===SUBJECTS[si]);if(isAnnual(mode))return annualPool(mode);return VALID}
+function fullTitle(mode){const si=SUBJECT_MODES.indexOf(mode);if(si>=0)return `${SUBJECTS[si]} — ${expectedPool(mode).length} questões`;if(mode==='random40')return 'Simulado — 40 questões';if(isAnnual(mode))return `Prova original EAP ${mode.slice(5)} — 40 questões`;return mode==='grouped'?`Simulado completo por matérias — ${VALID.length} questões`:`Simulado completo — ${VALID.length} questões`}
 function startSubjectSimulation(i){const mode=SUBJECT_MODES[i];if(!mode)return;requestSimMode(expectedPool(mode).sort((a,b)=>a.year-b.year||a.number-b.number),mode,fullTitle(mode))}
 function loadProgress(){try{return JSON.parse(edpStorage.getItem(KEY))||{}}catch(e){return {}}}
 function saveProgress(){edpStorage.setItem(KEY,JSON.stringify(progress));updateHome()}
@@ -618,47 +630,65 @@ async function resumeFullSimulation(mode='complete'){
   if(activeScreenId()!=='home'){if(activeScreenId()==='simulation'&&!simFinished&&!confirm('Sair do simulado atual e continuar outro andamento?'))return;goHome();}
   if(!await edpCloud.beforeSimulation())return;
   const d=loadFullSimDraft(mode);if(!d){edpCloud.onLeave();return alert('Não há simulado salvo para continuar.');}
-  const map=new Map(VALID.map(q=>[q.id,q]));const pool=d.poolIds.map(id=>map.get(id)).filter(Boolean);
-  const expected=expectedPool(mode),size=mode==='random40'?Math.min(40,expected.length):expected.length,allowed=new Set(expected.map(q=>q.id));
-  if(pool.length!==size||d.poolIds.length!==size||new Set(pool.map(q=>q.id)).size!==size||pool.some(q=>!allowed.has(q.id))){edpCloud.onLeave();return alert('O banco de questões mudou ou o andamento é inválido. Inicie um novo simulado.');}
-  simPool=pool;simIndex=Math.max(0,Math.min(Math.trunc(Number(d.index)||0),pool.length-1));simAnswers={};for(const q of pool){const ans=d.answers?.[q.id];if(['A','B','C','D'].includes(ans))simAnswers[q.id]=ans;}
+  if(isAnnual(mode)&&annualPool(mode).some(q=>!window.EDPAnnualOriginals?.[q.id])){edpCloud.onLeave();return alert('Os arquivos da prova original ainda não foram carregados. Atualize o aplicativo sem limpar o progresso.');}
+  const expected=expectedPool(mode),map=new Map((isAnnual(mode)?expected:VALID).map(q=>[q.id,q]));let pool=d.poolIds.map(id=>map.get(id)).filter(Boolean);
+  const size=mode==='random40'?Math.min(40,expected.length):expected.length,allowed=new Set(expected.map(q=>q.id));
+  let position=Math.max(0,Math.min(Math.trunc(Number(d.index)||0),pool.length-1));
+  if(isAnnual(mode)){
+    const allIds=expected.map(q=>q.id),legacyIds=scoredPool(expected).map(q=>q.id),sameIds=ids=>ids.length===d.poolIds.length&&ids.every((id,i)=>id===d.poolIds[i]);
+    if(!sameIds(allIds)&&!sameIds(legacyIds)){edpCloud.onLeave();return alert('O andamento anual é incompatível. O registro foi preservado.');}
+    const current=pool[position]?.id;pool=expected;position=Math.max(0,pool.findIndex(q=>q.id===current));
+  }else if(pool.length!==size||d.poolIds.length!==size||new Set(pool.map(q=>q.id)).size!==size||pool.some(q=>!allowed.has(q.id))){edpCloud.onLeave();return alert('O banco de questões mudou ou o andamento é inválido. Inicie um novo simulado.');}
+  simPool=pool;simIndex=position;simAnswers={};for(const q of scoredPool(pool)){const ans=d.answers?.[q.id];if(['A','B','C','D'].includes(ans))simAnswers[q.id]=ans;}
   const ms=Number(d.elapsedMs??Number(d.elapsed)*1000);simElapsedBase=Number.isFinite(ms)?Math.max(0,ms):0;simMode=mode;simTitle=fullTitle(mode);simFeedbackMode=d.feedbackMode==='training'?'training':'exam';simFinished=false;simPaused=d.paused===true;startClock();show('simulation');renderSim();updateTimer();window.edpEntry?.event('edp_sim_resume',mode);return true;
 }
 function startYearSimulation(year){
-  const pool=VALID.filter(q=>q.year===Number(year)).sort((a,b)=>a.number-b.number);
-  requestSimMode(pool,'year-'+year,`Simulado EAP ${year} — ${pool.length} questões válidas`);
+  const mode='year-'+year;if(!isAnnual(mode))return;
+  const pool=annualPool(mode);if(pool.length!==40||pool.some(q=>!window.EDPAnnualOriginals?.[q.id]))return alert('Os arquivos da prova original ainda não foram carregados. Atualize o aplicativo sem limpar o progresso.');
+  requestSimMode(pool,mode,fullTitle(mode));
 }
 function updateTimer(){document.getElementById('timer').textContent=formatElapsed(getElapsedSeconds())}
 function renderSim(){
   let q=simPool[simIndex],total=simPool.length,sel=simAnswers[q.id],revealed=simFeedbackMode==='training'&&!!sel;
   document.getElementById('simTitle').textContent=simTitle;
   document.getElementById('simModeBadge').textContent=`${simFeedbackMode==='training'?'Treinamento':'Prova'} • ${total} questões${isSavedSim()?' • andamento salvo':''}`;
-  document.getElementById('simCount').textContent=`Questão ${simIndex+1} de ${total} • respondidas: ${Object.keys(simAnswers).length}`;
+  document.getElementById('simCount').textContent=isAnnual()?`Questão ${q.number} de 40 • ${countAnswered()}/${scoredPool().length} válidas respondidas`:`Questão ${simIndex+1} de ${total} • respondidas: ${Object.keys(simAnswers).length}`;
   document.getElementById('simProgress').style.width=((simIndex+1)/total*100)+'%';
   document.getElementById('simChips').innerHTML=chip(qlabel(q))+chip(q.subject);
-  const block=document.getElementById('simBlock');block.classList.toggle('hidden',simMode!=='grouped');
+  const block=document.getElementById('simBlock');block.classList.toggle('hidden',simMode!=='grouped'&&!isAnnual());
+  if(isAnnual())block.innerHTML=`<b>Bloco ${SUBJECTS.indexOf(q.subject)+1} de ${SUBJECTS.length} — ${escapeHtml(q.subject)}</b>Questão original ${q.number} de 40${q.annulled?' · Anulada':''}`;
   if(simMode==='grouped'){const group=simPool.filter(x=>x.subject===q.subject),n=group.findIndex(x=>x.id===q.id)+1;block.innerHTML=`<b>Bloco ${SUBJECTS.indexOf(q.subject)+1} de ${SUBJECTS.length} — ${escapeHtml(q.subject)}</b>Questão ${n} de ${group.length} nesta matéria`;}
-  document.getElementById('simStem').textContent=q.stem;
+  const stem=document.getElementById('simStem'),opts=document.getElementById('simOptions');
+  stem.classList.toggle('edp-original-stem',isAnnual());opts.classList.toggle('edp-original-options',isAnnual());
+  if(isAnnual()){
+    const original=window.EDPAnnualOriginals?.[q.id];
+    stem.innerHTML=original?`<div class="edp-original-paper">${original.images.map((src,i)=>`<img src="${src}" alt="${i===0?'Questão original '+q.number+' do EAP '+q.year:'Continuação da questão '+q.number}" decoding="async">`).join('')}</div><details class="edp-original-text"><summary>Ler questão em texto</summary><div>${escapeHtml(original.text)}</div></details>`:'<p>Original indisponível. Atualize o aplicativo.</p>';
+    opts.innerHTML=q.annulled?'<div class="edp-annulled">Questão anulada no gabarito. Não é necessário responder; avance para a próxima.</div>':`<b class="edp-answer-prompt">Marque sua alternativa:</b><div class="edp-answer-grid">${'ABCD'.split('').map(L=>{const correct=revealed&&L===q.answer,wrong=revealed&&L===sel&&L!==q.answer;return `<button type="button" class="opt ${sel===L?'selected':''} ${correct?'correct':''} ${wrong?'wrong':''}" ${revealed?'disabled':''} aria-pressed="${sel===L}" aria-label="Alternativa ${L}${correct?', correta':wrong?', incorreta':''}" onclick="selectSim('${L}')">${L}${correct?' ✓':wrong?' ✗':''}</button>`}).join('')}</div>`;
+    const fb=document.getElementById('simFeedback');fb.className='feedback hidden';fb.innerHTML='';
+    if(revealed&&!q.annulled){const ok=sel===q.answer;fb.className='feedback '+(ok?'ok':'bad');fb.innerHTML=`<b>${ok?'✓ Você acertou!':'✗ Você errou!'} Resposta correta: ${q.answer}.</b>`;}
+    return;
+  }
+  stem.textContent=q.stem;
   document.getElementById('simOptions').innerHTML='ABCD'.split('').map(L=>{const correct=revealed&&L===q.answer,wrong=revealed&&L===sel&&L!==q.answer,status=correct?(L===sel?'✓ Sua resposta — correta':'✓ Resposta correta'):wrong?'✗ Sua resposta — incorreta':'';return `<button type="button" class="opt ${sel===L?'selected':''} ${correct?'correct':''} ${wrong?'wrong':''}" ${revealed?'disabled':''} aria-pressed="${sel===L}" onclick="selectSim('${L}')"><span class="letter">${L}</span><span class="option-copy">${escapeHtml(q.options[L])}${status?`<span class="option-status">${status}</span>`:''}</span></button>`}).join('');
   const fb=document.getElementById('simFeedback');fb.className='feedback hidden';fb.innerHTML='';
   if(revealed){const ok=sel===q.answer;fb.className='feedback '+(ok?'ok':'bad');fb.innerHTML=`<b>${ok?'✓ Você acertou!':'✗ Você errou!'} Resposta correta: ${q.answer}.</b>${q.cue?`<div class="cue"><b>Gatilho de memorização:</b> ${escapeHtml(q.cue)}</div>`:''}`;}
 }
-function selectSim(L){if(!edpCloud.canEdit())return;if(simPaused||simFinished||activeScreenId()!=='simulation'||!['A','B','C','D'].includes(L))return;const q=simPool[simIndex];if(!q||(simFeedbackMode==='training'&&simAnswers[q.id]))return;simAnswers[q.id]=L;if(isSavedSim())saveFullSimDraft();renderSim()}
+function selectSim(L){if(!edpCloud.canEdit())return;if(simPaused||simFinished||activeScreenId()!=='simulation'||!['A','B','C','D'].includes(L))return;const q=simPool[simIndex];if(!q||q.annulled||(simFeedbackMode==='training'&&simAnswers[q.id]))return;simAnswers[q.id]=L;if(isSavedSim())saveFullSimDraft();renderSim()}
 function nextSim(){if(!edpCloud.canEdit())return;if(simPaused||simFinished||activeScreenId()!=='simulation')return;if(simIndex<simPool.length-1){simIndex++;if(isSavedSim())saveFullSimDraft();renderSim()}else finishSimulation()}
 function prevSim(){if(!edpCloud.canEdit())return;if(simPaused||simFinished||activeScreenId()!=='simulation')return;if(simIndex>0){simIndex--;if(isSavedSim())saveFullSimDraft();renderSim()}}
 function simBreakdownHtml(){
-  const groups=[['Legislação Institucional',simPool.filter(q=>q.subject==='Legislação Institucional')],['Conhecimentos Jurídicos',simPool.filter(q=>q.subject==='Conhecimentos Jurídicos')],['Conhecimentos Profissionais',simPool.filter(q=>q.subject==='Conhecimentos Profissionais')]].filter(([,arr])=>arr.length);
+  const groups=SUBJECTS.map(subject=>[subject,scoredPool().filter(q=>q.subject===subject)]).filter(([,arr])=>arr.length);
   const rows=groups.map(([name,arr])=>{const c=arr.filter(q=>simAnswers[q.id]===q.answer).length;return `<div class="barrow"><span>${name.replace('Conhecimentos ','')}</span><div class="bar"><i style="width:${Math.round(c/arr.length*100)}%"></i></div><b>${c}/${arr.length}</b></div>`}).join('');
   return rows?`<h3>Desempenho por matéria</h3>${rows}`:'';
 }
 function finishSimulation(){if(!edpCloud.canEdit())return;
   if(simPaused||simFinished||!simPool.length||activeScreenId()!=='simulation')return;
-  const total=simPool.length,unanswered=total-Object.keys(simAnswers).length;
+  const scored=scoredPool(),total=scored.length,unanswered=total-countAnswered();
   if(unanswered&&!confirm(`Ainda há ${unanswered} questão(ões) sem resposta. Finalizar mesmo assim?`))return;
   simFinished=true;clearInterval(timerInt);const elapsed=formatElapsed(getElapsedSeconds());let correct=0,wrong=[];
-  for(let q of simPool){let sel=simAnswers[q.id]||null,x=st(q.id);x.attempts++;if(sel===q.answer){correct++;x.correct++;x.streak++}else{x.wrong++;x.streak=0;wrong.push({q,sel})}}
+  for(let q of scored){let sel=simAnswers[q.id]||null,x=st(q.id);x.attempts++;if(sel===q.answer){correct++;x.correct++;x.streak++}else{x.wrong++;x.streak=0;wrong.push({q,sel})}}
   saveProgress();meta.simulations=Array.isArray(meta.simulations)?meta.simulations:[];meta.simulations.unshift({date:new Date().toISOString(),correct,total,pct:Math.round(correct/total*100),elapsed,mode:simMode,feedbackMode:simFeedbackMode,title:simTitle});window.edpStudyUI?.registerCompletion(simMode,meta.simulations[0]);meta.simulations=meta.simulations.slice(0,50);saveMeta();if(isSavedSim())clearFullSimDraft(simMode);
-  window.edpEntry?.event('edp_sim_complete',simMode);show('report');document.getElementById('reportBox').innerHTML=`<h2>${escapeHtml(simTitle)}</h2><div class="score">${correct}/${total} — ${Math.round(correct/total*100)}%</div><p class="muted">Tempo: ${elapsed} • Erros/brancos: ${total-correct}</p>${simBreakdownHtml()}<div class="controls"><button class="primary" onclick="retrySimErrors()">Refazer erros</button><div class="right"><button class="secondary" onclick="startSimulation()">Simulado de 40</button><button class="secondary" onclick="goHome()">Início</button></div></div><h3>Revisão</h3>${wrong.length?wrong.map(r=>`<div class="review-item"><b>${qlabel(r.q)}</b> — sua resposta: ${r.sel||'em branco'}; correta: ${r.q.answer}.<div class="muted">${escapeHtml(r.q.cue)}</div></div>`).join(''):'<div class="feedback ok"><b>✓ Você acertou todas as questões deste simulado.</b></div>'}`;window._lastWrong=wrong.map(r=>r.q);
+  window.edpEntry?.event('edp_sim_complete',simMode);show('report');document.getElementById('reportBox').innerHTML=`<h2>${escapeHtml(simTitle)}</h2><div class="score">${correct}/${total} — ${Math.round(correct/total*100)}%</div><p class="muted">Tempo: ${elapsed} • Erros/brancos: ${total-correct}${isAnnual()?` • ${simPool.length-total} anulada(s), fora da nota`:''}</p>${simBreakdownHtml()}<div class="controls"><button class="primary" onclick="retrySimErrors()">Refazer erros</button><div class="right">${isAnnual()?`<button class="secondary" onclick="startYearSimulation(${simMode.slice(5)})">Refazer EAP ${simMode.slice(5)}</button>`:`<button class="secondary" onclick="startSimulation()">Simulado de 40</button>`}<button class="secondary" onclick="goHome()">Início</button></div></div><h3>Revisão</h3>${wrong.length?wrong.map(r=>`<div class="review-item"><b>${qlabel(r.q)}</b> — sua resposta: ${r.sel||'em branco'}; correta: ${r.q.answer}.<div class="muted">${escapeHtml(r.q.cue)}</div></div>`).join(''):'<div class="feedback ok"><b>✓ Você acertou todas as questões deste simulado.</b></div>'}`;window._lastWrong=wrong.map(r=>r.q);
 }
 function retrySimErrors(){let p=window._lastWrong||[];if(!p.length)return goHome();startStudy(p,'sim-errors')}
 function confirmExitSimulation(){
@@ -677,7 +707,7 @@ async function shareApp(){
   const title='Preparatório EDP — 3º Sargento QPBM';
   const text='Preparatório EDP — 3º Sargento QPBM\nSimulados, revisão e questões baseadas nas provas do EAP.\nAcesse pelo link abaixo.';
   const shareUrl=new URL('./',window.location.href);
-  shareUrl.search='?v=3144';
+  shareUrl.search='?v=3146';
   const url=shareUrl.href;
   try{
     if(navigator.share){
