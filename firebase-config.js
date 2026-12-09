@@ -5,5 +5,6 @@ window.EDP_FIREBASE_CONFIG = {
   "projectId": "simulador-edp",
   "storageBucket": "simulador-edp.firebasestorage.app",
   "messagingSenderId": "477354447471",
-  "appId": "1:477354447471:web:e30ce56e84c3abd2f1f39a"
+  "appId": "1:477354447471:web:e30ce56e84c3abd2f1f39a",
+  "measurementId": "G-JKFESM2BZF"
 };
