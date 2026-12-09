@@ -237,6 +237,8 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 </style><style>
 /* V3.14.1 — entrada e painel compacto */
 #edpWelcome{border:0;border-radius:22px;width:min(550px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;background:#f8f5ef;color:#20252d;overflow:auto;box-shadow:0 24px 90px #0007}#edpWelcome::backdrop{background:#171b21e8}body.edp-welcome-lock{overflow:hidden}.edp-welcome-head{background:linear-gradient(125deg,#20252d,#3b2a21);color:white;text-align:center;padding:22px 15px}.edp-welcome-head img{width:54px;height:54px;object-fit:contain;background:white;border-radius:13px;padding:3px}.edp-welcome-head h1{font-size:1.45rem;color:white;margin:7px 0}.edp-welcome-head p{margin:3px 0;color:#ffe2c3}.edp-welcome-content{padding:16px;display:grid;gap:12px}.edp-choice{background:white;border:1px solid #dcdfe4;border-radius:13px;padding:13px;display:grid;gap:8px}.edp-choice h2{font-size:1.05rem;margin:0;color:#192b40}.edp-choice ul{font-size:.88rem;margin:0;padding-left:20px;line-height:1.55}.edp-choice button{width:100%;min-height:44px}.edp-choice button:disabled{opacity:.55}.edp-welcome-status{font-size:.78rem;color:#48596a;overflow-wrap:anywhere;margin:0}.edp-welcome-privacy{font-size:.75rem;color:#48596a;margin:0;text-align:center}.edp-cloud{padding:10px 13px}.edp-cloud summary{cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem}.edp-cloud summary b{color:#18364e}.edp-cloud summary span{flex:1 1 150px;overflow-wrap:anywhere;color:#425569}.edp-cloud summary::marker{color:#d85b00}.edp-cloud:has(#edpCloudConflict:not([hidden])) summary{color:#a54b00}.edp-cloud [hidden],#edpPrivacy[hidden],#edpPrivacyMenu[hidden],#edpWelcome [hidden]{display:none!important}#edpPrivacy{margin:10px 0;padding:13px;border-radius:14px;background:#fff;border:1px solid #d5dce5;color:#21344a;font-size:.86rem}#edpPrivacy p{margin:6px 0}#edpPrivacy .cloud-actions{display:flex;flex-wrap:wrap;gap:8px}#edpPrivacy button{flex:1 1 140px;min-height:40px}
+/* V3.14.5 — configurações em rota própria */
+.edp-account-shortcut{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:.85rem;min-height:44px;cursor:pointer;color:#18364e;background:#fff}.edp-account-shortcut b{flex:0 0 auto}.edp-account-shortcut #edpHomeCloudStatus{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;color:#425569}.edp-account-chevron{font-size:1.3rem;color:#64748b;line-height:1}.edp-settings-page{max-width:760px;margin:0 auto 16px;color:#202b38}.edp-settings-intro{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 4px 4px}.edp-settings-intro h1{font-size:1.55rem;line-height:1.2;margin:0;color:#182b41}.edp-settings-intro p{font-size:.85rem;color:#526275;margin:5px 0}.edp-settings-home{flex-shrink:0;min-height:44px}.edp-settings-card{padding:18px;margin:12px 0}.edp-settings-card h2{font-size:1.1rem;margin:0 0 10px}.edp-settings-card #edpCloudStatus{font-weight:600}.edp-settings-card .edp-maintenance{gap:10px}.edp-settings-card .edp-maintenance button{min-height:50px;padding:12px 14px}.edp-settings-card .edp-maintenance .primary small{color:#fff}.edp-settings-card summary{cursor:pointer;font-weight:700;padding:12px 2px}.edp-settings-return{width:100%;min-height:48px;margin:4px 0 8px}.edp-settings-intro h1:focus{outline:none}@media(max-width:430px){.edp-settings-card{padding:14px}.edp-settings-intro h1{font-size:1.35rem}.edp-account-shortcut{gap:6px;flex-wrap:wrap}.edp-account-shortcut #edpHomeCloudStatus{flex:1 1 110px}}
 </style></head>
 <body class="splash-lock">
 <div id="appSplash" class="app-splash" role="status" aria-label="Abrindo Preparatório EDP">
@@ -305,11 +307,11 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
       <a href="downloads/material-revisao-edp-3-sargento-qpbm.pdf" download onclick="toggleMainMenu(false)"><span>⬇️</span><div><b>Baixar PDF completo</b><small>Salve no aparelho para consultar ou imprimir</small></div></a>
       <div class="drawer-divider"></div>
       <div class="drawer-section-label">Consulta e progresso</div>
-      <button type="button" onclick="toggleMainMenu(false);edpCloud.open()"><span>☁️</span><div><b>Minha conta e sincronização</b><small>Continue em outro aparelho</small></div></button>
+      <button type="button" onclick="openSettings('account')"><span>☁️</span><div><b>Minha conta e sincronização</b><small>Continue em outro aparelho</small></div></button>
       <button id="edpPrivacyMenu" hidden type="button" onclick="toggleMainMenu(false);goHome();edpEntry.openPrivacy()"><span>🔒</span><div><b>Privacidade e estatísticas</b><small>Alterar sua permissão de análise</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);show('proofsPage')"><span>📄</span><div><b>Provas Originais</b><small>EAP 2023, 2024, 2025 e 2026 + busca</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);showStats()"><span>📊</span><div><b>Desempenho detalhado</b><small>Estatísticas e histórico de simulados</small></div></button>
-      <button type="button" onclick="toggleMainMenu(false);edpCloud.open();document.getElementById('edpMaintenance').open=true"><span>⚙️</span><div><b>Manutenção e recuperação</b><small>Atualizar ou reparar o aplicativo</small></div></button>
+      <button type="button" onclick="openSettings('maintenance')"><span>⚙️</span><div><b>Manutenção e recuperação</b><small>Atualizar ou reparar o aplicativo</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);shareApp()"><span>📤</span><div><b>Compartilhar app</b><small>Envie o Preparatório EDP para seus companheiros</small></div></button>
       <button type="button" onclick="toggleMainMenu(false);openAbout()"><span>ℹ️</span><div><b>Sobre este material</b><small>Finalidade, atualização anual e aviso de conferência</small></div></button>
       <input id="progressImportGlobal" type="file" accept="application/json,.json" hidden onchange="importProgressFile(event)">
@@ -324,21 +326,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
     <span class="cycle-note">Atualização anual</span>
   </div>
 
-  <details class="edp-cloud" id="edpCloudPanel" aria-label="Minha conta e sincronização"><summary><b>☁ Minha conta</b><span id="edpCloudStatus" role="status" aria-live="polite">Modo local · verificando configuração</span></summary>
-    <p><b id="edpCloudIdentity">Modo local — sem conta</b></p>
-
-    <div class="cloud-actions"><button class="primary" type="button" id="edpCloudLogin" onclick="edpCloud.login()" disabled>Entrar com Google</button><button class="secondary" type="button" id="edpCloudRetry" onclick="edpCloud.sync()" hidden>Reconectar</button><button class="secondary" type="button" id="edpCloudNow" onclick="edpCloud.sync()" hidden>Sincronizar agora</button><button class="secondary" type="button" id="edpCloudLogout" onclick="edpCloud.logout()" hidden>Sair da conta</button></div>
-    <p class="edp-cloud-note">Ao entrar com Google, seus estudos são salvos na conta. Sem login, ficam apenas neste aparelho.</p>
-    <div class="edp-cloud-conflict" id="edpCloudConflict" hidden><b>Há duas versões do progresso</b><p>Escolha qual deseja utilizar. Não haverá mesclagem automática. As duas cópias serão preservadas neste aparelho antes da escolha.</p><pre id="edpCloudConflictSummary" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.85rem;line-height:1.4;margin:8px 0"></pre><div class="cloud-actions"><button class="secondary" type="button" onclick="edpCloud.resolve('cloud')">Usar a nuvem</button><button class="secondary" type="button" onclick="edpCloud.resolve('local')">Usar este aparelho</button></div></div>
-    <div class="cloud-actions" id="edpCloudBackups" hidden><button class="secondary" type="button" onclick="edpCloud.downloadBackup('local')">Baixar cópia do aparelho</button><button class="secondary" type="button" onclick="edpCloud.downloadBackup('remote')">Baixar cópia da nuvem</button></div>
-    <details id="edpMaintenance"><summary>Manutenção e recuperação</summary><div class="edp-maintenance">
-    <button class="secondary" onclick="edpCloud.maintenance('update')">Atualizar aplicativo<small>Verifica a versão disponível.</small></button>
-    <button class="secondary" onclick="edpCloud.maintenance('recover')">Recuperar progresso da conta<small>Consulta a versão mais recente e protege diferenças locais.</small></button>
-    <button class="secondary" onclick="edpCloud.maintenance('cache')">Limpar cache<small>Remove arquivos temporários do app, não os estudos.</small></button>
-    <button class="primary" onclick="edpCloud.maintenance('repair')">Reparar aplicativo<small>Recupera o progresso e atualiza os arquivos.</small></button>
-    <div id="edpRecoveryNote" hidden><p>Uma cópia de recuperação foi protegida neste aparelho.</p><details><summary>Cópias de recuperação (avançado)</summary><div id="edpRecoveryCopies" class="edp-maintenance"></div></details></div>
-    <details><summary>Opções avançadas</summary><div class="edp-maintenance"><button class="secondary" onclick="exportProgress()">Exportar progresso</button><button class="secondary" onclick="document.getElementById('progressImportGlobal').click()">Importar progresso</button><button class="secondary" style="color:#a11c1c" onclick="resetProgress()">Zerar progresso de estudos</button></div></details></div></details>
-  </details>
+  <button type="button" id="edpAccountShortcut" class="edp-cloud edp-account-shortcut" onclick="openSettings('account')" aria-label="Abrir configurações da conta"><b>☁ Minha conta</b><span id="edpHomeCloudStatus" role="status" aria-live="polite">Verificando progresso…</span><span aria-hidden="true" class="edp-account-chevron">›</span></button>
   <button type="button" id="edpBell" class="edp-bell" hidden onclick="document.getElementById('edpOngoing').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="Simulados em andamento">🔔 <span id="edpBellCount">0</span> em andamento</button>
   <section id="edpOngoing" hidden aria-label="Simulados em andamento"><h2>🔔 Continue de onde parou</h2><div id="edpOngoingList"></div></section>
   <section id="edpPrivacy" hidden aria-label="Privacidade e estatísticas"><b>Estatísticas opcionais de utilização</b><p>Com sua permissão, o Google Analytics mede acessos, dispositivo, tempo de uso e eventos gerais de estudo. Não enviamos nomes, e-mails, UID, respostas ou notas ao Analytics. Você pode recusar sem perder funcionalidades e mudar sua escolha no menu.</p><p id="edpPrivacyStatus"></p><div class="cloud-actions"><button type="button" class="secondary" onclick="edpEntry.setConsent(false)">Não permitir</button><button type="button" class="primary" onclick="edpEntry.setConsent(true)">Permitir estatísticas</button></div><p><a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Privacidade do Google</a></p></section>
@@ -375,6 +363,29 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
     <div class="review-copy"><b>📘 Material de Revisão</b><span>Questões organizadas por matéria mostrando somente a resposta correta.</span></div>
     <div class="home-review-actions"><a class="secondary link-btn" href="material-revisao.html">Abrir Material</a><button class="secondary link-btn" type="button" onclick="openReviewPdf()">Visualizar PDF</button><a class="secondary link-btn" href="downloads/material-revisao-edp-3-sargento-qpbm.pdf" download>Baixar PDF</a></div>
   </div>
+</section>
+
+<section id="settingsPage" class="hidden edp-settings-page" aria-labelledby="edpSettingsHeading">
+  <div class="edp-settings-intro">
+    <div><h1 id="edpSettingsHeading" tabindex="-1">Configurações</h1><p>Conta, manutenção e recuperação do aplicativo.</p></div>
+    <button type="button" class="secondary edp-settings-home" onclick="goHome()">⌂ Início</button>
+  </div>
+  <div class="edp-cloud edp-settings-card" id="edpCloudPanel" aria-labelledby="edpAccountHeading"><h2 id="edpAccountHeading">☁ Minha conta</h2><p id="edpCloudStatus" role="status" aria-live="polite">Modo local · verificando configuração</p>
+    <p><b id="edpCloudIdentity">Modo local — sem conta</b></p>
+
+    <div class="cloud-actions"><button class="primary" type="button" id="edpCloudLogin" onclick="edpCloud.login()" disabled>Entrar com Google</button><button class="secondary" type="button" id="edpCloudRetry" onclick="edpCloud.sync()" hidden>Reconectar</button><button class="secondary" type="button" id="edpCloudNow" onclick="edpCloud.sync()" hidden>Sincronizar agora</button><button class="secondary" type="button" id="edpCloudLogout" onclick="edpCloud.logout()" hidden>Sair da conta</button></div>
+    <p class="edp-cloud-note">Ao entrar com Google, seus estudos são salvos na conta. Sem login, ficam apenas neste aparelho.</p>
+    <div class="edp-cloud-conflict" id="edpCloudConflict" hidden><b>Há duas versões do progresso</b><p>Escolha qual deseja utilizar. Não haverá mesclagem automática. As duas cópias serão preservadas neste aparelho antes da escolha.</p><pre id="edpCloudConflictSummary" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.85rem;line-height:1.4;margin:8px 0"></pre><div class="cloud-actions"><button class="secondary" type="button" onclick="edpCloud.resolve('cloud')">Usar a nuvem</button><button class="secondary" type="button" onclick="edpCloud.resolve('local')">Usar este aparelho</button></div></div>
+    <div class="cloud-actions" id="edpCloudBackups" hidden><button class="secondary" type="button" onclick="edpCloud.downloadBackup('local')">Baixar cópia do aparelho</button><button class="secondary" type="button" onclick="edpCloud.downloadBackup('remote')">Baixar cópia da nuvem</button></div>
+  </div>
+    <div id="edpMaintenance" class="edp-cloud edp-settings-card" aria-labelledby="edpMaintenanceHeading"><h2 id="edpMaintenanceHeading">⚙ Manutenção e recuperação</h2><p>Use estas opções apenas se precisar atualizar ou corrigir o aplicativo.</p><div class="edp-maintenance">
+    <button class="secondary" onclick="edpCloud.maintenance('update')">Atualizar aplicativo<small>Verifica a versão disponível.</small></button>
+    <button class="secondary" onclick="edpCloud.maintenance('recover')">Recuperar progresso da conta<small>Consulta a versão mais recente e protege diferenças locais.</small></button>
+    <button class="secondary" onclick="edpCloud.maintenance('cache')">Limpar cache<small>Remove arquivos temporários do app, não os estudos.</small></button>
+    <button class="primary" onclick="edpCloud.maintenance('repair')">Reparar aplicativo<small>Recupera o progresso e atualiza os arquivos.</small></button>
+    <div id="edpRecoveryNote" hidden><p>Uma cópia de recuperação foi protegida neste aparelho.</p><details><summary>Cópias de recuperação (avançado)</summary><div id="edpRecoveryCopies" class="edp-maintenance"></div></details></div>
+    <details><summary>Opções avançadas</summary><div class="edp-maintenance"><button class="secondary" onclick="exportProgress()">Exportar progresso</button><button class="secondary" onclick="document.getElementById('progressImportGlobal').click()">Importar progresso</button><button class="secondary" style="color:#a11c1c" onclick="resetProgress()">Zerar progresso de estudos</button></div></details></div></div>
+  <button type="button" class="primary edp-settings-return" onclick="goHome()">← Voltar à página inicial</button>
 </section>
 
 <section id="directedPage" class="hidden directed-page">
@@ -485,7 +496,7 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 <footer class="site-footer">
   <blockquote>“Mais poder tem o sábio do que o forte, e o homem de conhecimento, mais do que o robusto.”</blockquote>
   <div class="footer-signature"><span>Provérbios 24:5</span><i>•</i><span>Elias Galliano</span></div>
-  <div class="edp-version">V3.14.4 · 08/12/2026 · Preparatório EDP</div>
+  <div class="edp-version">V3.14.5 · 08/12/2026 · Preparatório EDP</div>
 </footer>
 </main>
 </div>
@@ -498,13 +509,14 @@ body:not(.internal-mode) .cycle-strip{position:relative;z-index:6;margin-top:0!i
 <script>
 
 const EDP_BACK_GUARD='edp-back-guard-v1';
-function activeScreenId(){return ['home','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].find(id=>!document.getElementById(id)?.classList.contains('hidden'))||'home'}
+function activeScreenId(){return ['home','settingsPage','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].find(id=>!document.getElementById(id)?.classList.contains('hidden'))||'home'}
 function ensureBackGuard(){try{if(!history.state?.[EDP_BACK_GUARD])history.pushState({...(history.state||{}),[EDP_BACK_GUARD]:true},'',location.href)}catch(e){}}
 function toggleMainMenu(open){const m=document.getElementById('menuOverlay');if(!m)return;const shouldOpen=open===undefined?!m.classList.contains('open'):!!open;if(shouldOpen)ensureBackGuard();m.classList.toggle('open',shouldOpen);document.body.classList.toggle('menu-open',shouldOpen);}
+function openSettings(target='account'){show('settingsPage');document.getElementById('edpSettingsHeading').focus({preventScroll:true});if(target==='maintenance')document.getElementById('edpMaintenance').scrollIntoView({block:'nearest'});}
 function compactBack(){if(activeScreenId()==='simulation'){confirmExitSimulation();return;}goHome();}
 function openAbout(){const m=document.getElementById('aboutOverlay');if(!m)return;ensureBackGuard();m.classList.add('open');document.body.classList.add('modal-open');}
 function closeAbout(){const m=document.getElementById('aboutOverlay');if(!m)return;m.classList.remove('open');document.body.classList.remove('modal-open');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('menuOverlay')?.classList.contains('open'))toggleMainMenu(false);else closeAbout();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('menuOverlay')?.classList.contains('open'))toggleMainMenu(false);else if(document.getElementById('aboutOverlay')?.classList.contains('open'))closeAbout();else if(activeScreenId()==='settingsPage'&&!document.querySelector('dialog[open]'))goHome();else closeAbout();}});
 
 const META_KEY='edp_3_sargento_meta_v1';
 let meta=loadMeta();
@@ -540,7 +552,7 @@ function loadProgress(){try{return JSON.parse(edpStorage.getItem(KEY))||{}}catch
 function saveProgress(){edpStorage.setItem(KEY,JSON.stringify(progress));updateHome()}
 function st(id){if(!progress[id])progress[id]={attempts:0,correct:0,wrong:0,streak:0,hard:false};return progress[id]}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){const previous=activeScreenId();if(id!=='simulation'&&activeScreenId()==='simulation'){if(!simFinished)saveFullSimDraft();clearInterval(timerInt);}['home','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('internal-mode',id!=='home');const menu=document.getElementById('menuOverlay');if(menu){menu.classList.remove('open');document.body.classList.remove('menu-open')}if(id!=='home')ensureBackGuard();window.scrollTo({top:0,behavior:'smooth'});if(['simulation','study','flash'].includes(previous)&&!['simulation','study','flash'].includes(id))window.edpCloud?.onLeave()}
+function show(id){const previous=activeScreenId();if(id!=='simulation'&&activeScreenId()==='simulation'){if(!simFinished)saveFullSimDraft();clearInterval(timerInt);}['home','settingsPage','directedPage','proofsPage','pdfViewerPage','study','flash','simulation','report','statsPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('internal-mode',id!=='home');const menu=document.getElementById('menuOverlay');if(menu){menu.classList.remove('open');document.body.classList.remove('menu-open')}if(id!=='home')ensureBackGuard();window.scrollTo({top:0,behavior:id==='settingsPage'||previous==='settingsPage'?'instant':'smooth'});if(['simulation','study','flash'].includes(previous)&&!['simulation','study','flash'].includes(id))window.edpCloud?.onLeave()}
 function qlabel(q){return `EAP ${q.year} • Questão ${String(q.number).padStart(2,'0')}`}
 function chip(text,extra=''){return `<span class="chip ${extra}">${text}</span>`}
 function filtered(includeAnn=false){let y=document.getElementById('filterYear').value,s=document.getElementById('filterSubject').value;return QUESTIONS.filter(q=>(includeAnn||!q.annulled)&&(y==='all'||String(q.year)===y)&&(s==='all'||q.subject===s))}
@@ -716,6 +728,8 @@ document.addEventListener('keydown',e=>{if(document.getElementById('simModeDialo
 
 document.getElementById('simModeDialog').addEventListener('close',()=>{if(!document.getElementById('simModeDialog').open)pendingSim=null});
 updateHome();
+edpCloud.open=()=>openSettings('account');
+(function(){const source=document.getElementById('edpCloudStatus'),dest=document.getElementById('edpHomeCloudStatus');const mirror=()=>{if(dest.textContent!==source.textContent)dest.textContent=source.textContent;};new MutationObserver(mirror).observe(source,{childList:true,characterData:true,subtree:true});mirror();})();
 edpCloud.start();edpEntry.start();
 try{if(new URLSearchParams(location.search).get('view')==='pdf')openReviewPdf()}catch(e){}
 </script>

@@ -1,4 +1,4 @@
-const CACHE='edp-3sgt-v3-14-4-egap';
+const CACHE='edp-3sgt-v3-14-5-egap';
 const PRECACHE=['./','./index.html','./firebase-config.js','./cloud-core.js?v=3144','./cloud-sync.js?v=3144','./welcome-analytics.js','./study-ui144.js?v=3144','./material-revisao.html','./manifest.webmanifest','./assets/divisa-sargento.png','./assets/bombeiro.png','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./assets/share-preview.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('edp-3sgt-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
